@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "author": "Kelompok 5 PjBL Informatika UNIB - Sistem Peringatan Dini Banjir",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -140,
+      "left": -40,
+      "attrs": { "distance": "300" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -110,
+      "left": 170,
+      "attrs": { "temperature": "27.5", "humidity": "78.0" }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 20,
+      "left": 260,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 120,
+      "left": 160,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 165,
+      "left": 145,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 130,
+      "left": -130,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 210,
+      "left": 150,
+      "attrs": { "color": "green" }
+    }
+  ],
+  "connections": [
+    ["esp:TX0", "$serialMonitor:RX", "", []],
+    ["esp:RX0", "$serialMonitor:TX", "", []],
+    ["ultrasonic1:VCC", "esp:VIN", "red", []],
+    ["ultrasonic1:GND", "esp:GND.1", "black", []],
+    ["ultrasonic1:TRIG", "esp:D5", "purple", []],
+    ["ultrasonic1:ECHO", "esp:D18", "cyan", []],
+    ["dht1:VCC", "esp:3V3", "red", []],
+    ["dht1:GND", "esp:GND.1", "black", []],
+    ["dht1:SDA", "esp:D4", "blue", []],
+    ["oled1:VCC", "esp:3V3", "red", []],
+    ["oled1:GND", "esp:GND.1", "black", []],
+    ["oled1:SCL", "esp:D22", "yellow", []],
+    ["oled1:SDA", "esp:D21", "green", []],
+    ["esp:D2", "r1:1", "orange", []],
+    ["r1:2", "led1:A", "orange", []],
+    ["led1:C", "esp:GND.2", "black", []],
+    ["bz1:1", "esp:GND.2", "black", []],
+    ["bz1:2", "esp:D19", "magenta", []],
+    ["btn1:1.l", "esp:D15", "green", []],
+    ["btn1:2.l", "esp:GND.2", "black", []]
+  ],
+  "dependencies": {}
+}
