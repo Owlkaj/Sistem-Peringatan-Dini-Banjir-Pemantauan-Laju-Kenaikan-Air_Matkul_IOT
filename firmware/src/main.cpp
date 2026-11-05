@@ -1,201 +1,150 @@
 #include <Arduino.h>
-#include <Wire.h>
-#include <DHT.h>
-#include <ArduinoJson.h>
-#include <Adafruit_GFX.h>
-#include <Adafruit_SSD1306.h>
 
-// --- KONFIGURASI PIN PERANGKAT KERAS ---
-#define PIN_DHT             4
-#define TIPE_DHT            DHT22
-#define PIN_TRIG            5
-#define PIN_ECHO            18
-#define PIN_LED_ALERT       2
-#define PIN_BUZZER          19
-#define PIN_TOMBOL_DARURAT  15
+// Sistem Peringatan Dini Banjir + Pemantau Laju Kenaikan Air
+// Perangkat: ESP32 + HC-SR04 + 3 LED (Hijau, Kuning, Merah) + Buzzer
 
-// --- KONFIGURASI LAYAR OLED SSD1306 ---
-#define SCREEN_WIDTH        128
-#define SCREEN_HEIGHT       64
-Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
-bool oledTersedia = false;
+const int TRIG_PIN   = 5;
+const int ECHO_PIN   = 18;
+const int LED_HIJAU  = 25;
+const int LED_KUNING = 26;
+const int LED_MERAH  = 27;
+const int BUZZER_PIN = 33;
 
-// --- SAKELAR EKSPERIMEN PRAKTIKUM MINGGU 1 ---
-// Ubah ke 0 untuk menguji mode BLOCKING (delay), 1 untuk NON-BLOCKING (millis)
-#define MODE_NON_BLOCKING   1
+// ---- Pengaturan Rentang Status Ketinggian Air ----
+// Tinggi tiang sensor dari dasar sungai = 100.0 cm
+// Rumus: Tinggi Air = TINGGI_SENSOR_CM - Jarak Sensor
+//
+// Pembagian Rentang Status yang Tegas:
+// 1. AMAN    (LED Hijau)  : Tinggi Air  0.0 - 39.9 cm  (Jarak Sensor > 60.0 cm)
+// 2. WASPADA (LED Kuning) : Tinggi Air 40.0 - 69.9 cm  (Jarak Sensor 30.1 - 60.0 cm)
+// 3. BAHAYA  (LED Merah)  : Tinggi Air 70.0 - 100.0 cm (Jarak Sensor <= 30.0 cm)
+const float TINGGI_SENSOR_CM    = 100.0;
+const float BATAS_WASPADA_CM    = 40.0;  // Mulai WASPADA saat Tinggi Air >= 40.0 cm
+const float BATAS_BAHAYA_CM     = 70.0;  // Mulai BAHAYA  saat Tinggi Air >= 70.0 cm
+const float LAJU_CEPAT_CM_MENIT = 30.0;  // Ambang informasi kenaikan air cepat (cm/menit)
 
-// --- PARAMETER AMBANG BATAS BANJIR (KASUS A: DAS AIR BENGKULU) ---
-const float TINGGI_TIANG_SENSOR_CM = 400.0; // Tinggi tiang sensor dari dasar sungai
-const float AMBANG_SIAGA_CM        = 200.0; // Tinggi air >= 200 cm: Status WASPADA
-const float AMBANG_BANJIR_CM       = 250.0; // Tinggi air >= 250 cm: Status AWAS BANJIR
-const float AMBANG_KENAIKAN_CM     = 15.0;  // Anomali Rate-of-Rise: naik >= 15 cm mendadak
-const float AMBANG_SUHU_C          = 32.0;  // Ambang suhu sesuai Modul Praktikum 1
+const unsigned long INTERVAL_BACA_MS = 1000;
+const int JUMLAH_SAMPEL = 5; // Laju dihitung dari 5 pembacaan terakhir
 
-DHT dht(PIN_DHT, TIPE_DHT);
+float rTinggi[JUMLAH_SAMPEL];
+unsigned long rWaktu[JUMLAH_SAMPEL];
+int terisi = 0;
+unsigned long waktuBacaTerakhir = 0;
+int status = 0; // 0 = AMAN, 1 = WASPADA, 2 = BAHAYA
 
-// --- VARIABEL STATE & TIMING ---
-unsigned long waktuBacaTerakhir    = 0;
-unsigned long intervalTelemetriMs  = 2000;  // Normal: 2000 ms, Siaga Cepat: 500 ms
-unsigned long nomorPaket           = 0;
-bool statusTombolSebelumnya        = HIGH;
-bool modeDaruratManual             = false;
-float tinggiAirSebelumnyaCm        = -1.0;
-
-// Fungsi membaca jarak sensor ultrasonik HC-SR04 (cm)
-float bacaJarakUltrasonikCm() {
-  digitalWrite(PIN_TRIG, LOW);
+float bacaJarakCm() {
+  digitalWrite(TRIG_PIN, LOW);
   delayMicroseconds(2);
-  digitalWrite(PIN_TRIG, HIGH);
+  digitalWrite(TRIG_PIN, HIGH);
   delayMicroseconds(10);
-  digitalWrite(PIN_TRIG, LOW);
-
-  long durasi = pulseIn(PIN_ECHO, HIGH, 30000);
-  if (durasi == 0) return TINGGI_TIANG_SENSOR_CM;
-  float jarakCm = (durasi * 0.0343) / 2.0;
-  if (jarakCm > TINGGI_TIANG_SENSOR_CM) jarakCm = TINGGI_TIANG_SENSOR_CM;
-  return jarakCm;
+  digitalWrite(TRIG_PIN, LOW);
+  long durasi = pulseIn(ECHO_PIN, HIGH, 30000);
+  if (durasi == 0) return -1.0; // Tidak ada pantulan
+  return durasi / 58.0;         // Konversi standar HC-SR04 (presisi dengan slider Wokwi)
 }
 
-// Fungsi menampilkan status pada layar OLED lokal di Pos Pantau
-void updateLayarOled(float tinggiAir, float kenaikan, float suhu, float lembap, const char* statusSiaga) {
-  if (!oledTersedia) return;
-  display.clearDisplay();
-  display.setTextSize(1);
-  display.setTextColor(SSD1306_WHITE);
-
-  display.setCursor(0, 0);
-  display.println(F("POS PANTAU KELOMPOK 5"));
-  display.drawLine(0, 10, 128, 10, SSD1306_WHITE);
-
-  display.setCursor(0, 14);
-  display.printf("Tinggi Air: %.1f cm\n", tinggiAir);
-  display.printf("Naik (RoR): %+.1f cm\n", kenaikan);
-  display.printf("Cuaca     : %.1fC|%.0f%%\n", suhu, lembap);
-  display.printf("Interval  : %lu ms\n", intervalTelemetriMs);
-
-  display.setCursor(0, 52);
-  display.printf("STATUS: %s", statusSiaga);
-  display.display();
+void updateLED() {
+  digitalWrite(LED_HIJAU,  status == 0 ? HIGH : LOW);
+  digitalWrite(LED_KUNING, status == 1 ? HIGH : LOW);
+  digitalWrite(LED_MERAH,  status == 2 ? HIGH : LOW);
 }
 
-// Fungsi serialisasi dan pengiriman payload JSON ke Serial Monitor
-void kirimTelemetriJson(float tinggiAir, float kenaikanAir, float suhu, float kelembapan,
-                        bool anomaliNaik, bool alertBahaya, const char* statusSiaga) {
-  JsonDocument doc;
-  doc["device_id"]        = "esp32-unib-kel05";
-  doc["seq"]              = ++nomorPaket;
-  doc["uptime_ms"]        = millis();
-  doc["mode"]             = MODE_NON_BLOCKING ? "non-blocking" : "blocking";
-  doc["interval_ms"]      = intervalTelemetriMs;
-  doc["water_level_cm"]   = serialized(String(tinggiAir, 2));
-  doc["rate_of_rise_cm"]  = serialized(String(kenaikanAir, 2));
-  doc["temp_c"]           = serialized(String(suhu, 2));
-  doc["hum_pct"]          = serialized(String(kelembapan, 2));
-  doc["ror_anomaly"]      = anomaliNaik;
-  doc["status_siaga"]     = statusSiaga;
-  doc["alert"]            = alertBahaya;
+void updateBuzzer() {
+  static bool sedangBunyi = false;
+  static int statusSebelumnya = -1;
+  unsigned long t = millis();
+  bool nyala = false;
 
-  serializeJson(doc, Serial);
-  Serial.println();
+  if (status == 1) nyala = (t % 2000) < 150; // WASPADA: bip pelan (1000 Hz) tiap 2 detik
+  if (status == 2) nyala = (t % 400) < 200;  // BAHAYA : bip cepat (2000 Hz) terus-menerus
+
+  if (nyala && (!sedangBunyi || status != statusSebelumnya)) {
+    tone(BUZZER_PIN, status == 2 ? 2000 : 1000);
+    sedangBunyi = true;
+    statusSebelumnya = status;
+  } else if (!nyala && sedangBunyi) {
+    noTone(BUZZER_PIN);
+    sedangBunyi = false;
+  }
 }
 
 void setup() {
   Serial.begin(115200);
-  pinMode(PIN_TRIG, OUTPUT);
-  pinMode(PIN_ECHO, INPUT);
-  pinMode(PIN_LED_ALERT, OUTPUT);
-  pinMode(PIN_BUZZER, OUTPUT);
-  pinMode(PIN_TOMBOL_DARURAT, INPUT_PULLUP);
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+  pinMode(LED_HIJAU, OUTPUT);
+  pinMode(LED_KUNING, OUTPUT);
+  pinMode(LED_MERAH, OUTPUT);
+  pinMode(BUZZER_PIN, OUTPUT);
 
-  dht.begin();
+  updateLED();
 
-  if (display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
-    oledTersedia = true;
-    display.clearDisplay();
-    display.setTextSize(1);
-    display.setTextColor(SSD1306_WHITE);
-    display.setCursor(0, 20);
-    display.println(F("Simpul Banjir Kel. 5"));
-    display.println(F("Inisialisasi..."));
-    display.display();
-  }
-
-  Serial.println("{\"event\":\"boot\",\"msg\":\"Simpul IoT Banjir Kelompok 5 UNIB Aktif\"}");
-}
-
-void prosesPembacaanSensor() {
-  // 1. Akuisisi Sensor Ultrasonik (Tinggi Muka Air & Rate-of-Rise)
-  float jarakSensorCm = bacaJarakUltrasonikCm();
-  float tinggiAirCm   = TINGGI_TIANG_SENSOR_CM - jarakSensorCm;
-
-  float kenaikanAirCm = 0.0;
-  if (tinggiAirSebelumnyaCm >= 0.0) {
-    kenaikanAirCm = tinggiAirCm - tinggiAirSebelumnyaCm;
-  }
-  tinggiAirSebelumnyaCm = tinggiAirCm;
-
-  // 2. Akuisisi Sensor DHT22 (Suhu & Kelembapan)
-  float h = dht.readHumidity();
-  float t = dht.readTemperature();
-  if (isnan(h) || isnan(t)) {
-    Serial.println("{\"error\":\"Gagal membaca sensor DHT22\"}");
-    return;
-  }
-
-  // 3. Evaluasi Logika Anomali & Status Peringatan Dini Banjir
-  bool anomaliNaikCepat = (kenaikanAirCm >= AMBANG_KENAIKAN_CM);
-  bool bahayaBanjir     = (tinggiAirCm >= AMBANG_BANJIR_CM) || anomaliNaikCepat;
-  bool alertUmum        = bahayaBanjir || (t >= AMBANG_SUHU_C) || modeDaruratManual;
-
-  const char* statusSiaga = "AMAN";
-  if (bahayaBanjir) {
-    statusSiaga = "AWAS BANJIR!";
-  } else if (tinggiAirCm >= AMBANG_SIAGA_CM || modeDaruratManual) {
-    statusSiaga = "WASPADA";
-  }
-
-  // 4. Interval Pengiriman Adaptif: 500 ms saat darurat/anomali, 2000 ms saat normal
-  if (bahayaBanjir || modeDaruratManual) {
-    intervalTelemetriMs = 500;
-  } else {
-    intervalTelemetriMs = 2000;
-  }
-
-  // 5. Kendali Aktuator Lokal (LED Alert + Buzzer Sirene + Layar OLED)
-  digitalWrite(PIN_LED_ALERT, alertUmum ? HIGH : LOW);
-  if (bahayaBanjir) {
-    tone(PIN_BUZZER, 1000, 200);
-  } else {
-    noTone(PIN_BUZZER);
-  }
-
-  updateLayarOled(tinggiAirCm, kenaikanAirCm, t, h, statusSiaga);
-  kirimTelemetriJson(tinggiAirCm, kenaikanAirCm, t, h, anomaliNaikCepat, alertUmum, statusSiaga);
+  Serial.println("================================================================");
+  Serial.println("  SISTEM PERINGATAN DINI BANJIR & PEMANTAU LAJU KENAIKAN AIR");
+  Serial.println("================================================================");
+  Serial.println("Tinggi Tiang Sensor : 100.0 cm dari dasar sungai");
+  Serial.println("Panduan Rentang Status (Tinggi Air / Jarak Sensor HC-SR04):");
+  Serial.println("  [AMAN]    LED Hijau  : Tinggi  0.0 - 39.9 cm (Jarak > 60.0 cm)");
+  Serial.println("  [WASPADA] LED Kuning : Tinggi 40.0 - 69.9 cm (Jarak 30.1 - 60.0 cm)");
+  Serial.println("  [BAHAYA]  LED Merah  : Tinggi >= 70.0 cm     (Jarak <= 30.0 cm)");
+  Serial.println("================================================================");
 }
 
 void loop() {
-  // 1. Pemeriksaan input tombol darurat secara kontinu
-  bool statusTombol = digitalRead(PIN_TOMBOL_DARURAT);
-  if (statusTombol == LOW && statusTombolSebelumnya == HIGH) {
-    modeDaruratManual = !modeDaruratManual;
-    intervalTelemetriMs = modeDaruratManual ? 500 : 2000;
-    digitalWrite(PIN_LED_ALERT, !digitalRead(PIN_LED_ALERT));
+  if (millis() - waktuBacaTerakhir >= INTERVAL_BACA_MS) {
+    waktuBacaTerakhir = millis();
 
-    Serial.printf("{\"event\":\"emergency_button\",\"pressed_at_ms\":%lu,\"mode_siaga_cepat\":%s,\"interval_ms\":%lu}\n",
-                  millis(), modeDaruratManual ? "true" : "false", intervalTelemetriMs);
-    delay(50);
-  }
-  statusTombolSebelumnya = statusTombol;
+    float jarak = bacaJarakCm();
+    if (jarak >= 0) {
+      float tinggi = TINGGI_SENSOR_CM - jarak;
+      if (tinggi < 0) tinggi = 0;
 
-  // 2. Pembacaan sensor berkala: Mode Blocking vs Non-Blocking
-#if MODE_NON_BLOCKING == 0
-  delay(intervalTelemetriMs); // BLOCKING: CPU berhenti total!
-  prosesPembacaanSensor();
-#else
-  unsigned long sekarang = millis();
-  if (sekarang - waktuBacaTerakhir >= intervalTelemetriMs) {
-    waktuBacaTerakhir = sekarang;
-    prosesPembacaanSensor();
+      // Simpan ke riwayat 5 sampel terakhir
+      for (int i = 0; i < JUMLAH_SAMPEL - 1; i++) {
+        rTinggi[i] = rTinggi[i + 1];
+        rWaktu[i]  = rWaktu[i + 1];
+      }
+      rTinggi[JUMLAH_SAMPEL - 1] = tinggi;
+      rWaktu[JUMLAH_SAMPEL - 1]  = millis();
+      if (terisi < JUMLAH_SAMPEL) terisi++;
+
+      // Hitung laju kenaikan air (cm/menit)
+      float laju = 0;
+      if (terisi >= 2) {
+        int awal = JUMLAH_SAMPEL - terisi;
+        float dtMenit = (rWaktu[JUMLAH_SAMPEL - 1] - rWaktu[awal]) / 60000.0;
+        if (dtMenit > 0) {
+          laju = (rTinggi[JUMLAH_SAMPEL - 1] - rTinggi[awal]) / dtMenit;
+        }
+      }
+
+      // Tentukan status berdasarkan rentang tinggi air secara tegas & konsisten
+      if (tinggi >= BATAS_BAHAYA_CM) {
+        status = 2; // BAHAYA  (>= 70.0 cm)
+      } else if (tinggi >= BATAS_WASPADA_CM) {
+        status = 1; // WASPADA (40.0 - 69.9 cm)
+      } else {
+        status = 0; // AMAN    (0.0 - 39.9 cm)
+      }
+
+      const char* teksStatus[] = {
+        "AMAN    [0.0 - 39.9 cm]",
+        "WASPADA [40.0 - 69.9 cm]",
+        "BAHAYA  [>= 70.0 cm]"
+      };
+
+      const char* infoLaju = "STABIL";
+      if (laju >= LAJU_CEPAT_CM_MENIT) infoLaju = "NAIK CEPAT!";
+      else if (laju > 0.5) infoLaju = "NAIK";
+      else if (laju < -0.5) infoLaju = "SURUT";
+
+      Serial.printf("Jarak: %5.1f cm | Tinggi Air: %5.1f cm | Laju: %6.1f cm/mnt (%s) | Status: %s\n",
+                    jarak, tinggi, laju, infoLaju, teksStatus[status]);
+
+      updateLED();
+    } else {
+      Serial.println("Sensor tidak membaca pantulan");
+    }
   }
-#endif
+  updateBuzzer();
 }
