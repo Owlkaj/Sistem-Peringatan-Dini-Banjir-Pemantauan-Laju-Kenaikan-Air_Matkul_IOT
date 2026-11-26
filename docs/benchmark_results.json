@@ -1,0 +1,45 @@
+{
+  "sample_size_per_protocol": 50,
+  "mqtt_qos0": {
+    "sent": 50,
+    "received": 50,
+    "packet_loss_pct": 0.0,
+    "min_ms": 0.03,
+    "mean_ms": 0.04,
+    "p50_ms": 0.03,
+    "p95_ms": 0.06,
+    "max_ms": 0.14,
+    "throughput_msg_s": 945.6
+  },
+  "mqtt_qos1": {
+    "sent": 50,
+    "received": 50,
+    "packet_loss_pct": 0.0,
+    "min_ms": 0.16,
+    "mean_ms": 0.24,
+    "p50_ms": 0.23,
+    "p95_ms": 0.32,
+    "max_ms": 0.63,
+    "throughput_msg_s": 786.3
+  },
+  "http_rest": {
+    "sent": 50,
+    "received": 50,
+    "packet_loss_pct": 0.0,
+    "min_ms": 3.47,
+    "mean_ms": 5.02,
+    "p50_ms": 4.96,
+    "p95_ms": 5.63,
+    "max_ms": 11.25,
+    "throughput_msg_s": 198.6
+  },
+  "reconnect_and_buffer_recovery": {
+    "offline_packets_queued": 20,
+    "enqueue_total_ms": 17.94,
+    "mqtt_reconnect_ms": 12.83,
+    "buffer_flush_ms": 77.94,
+    "recovered_packets": 20,
+    "remaining_in_buffer": 0,
+    "recovery_rate_pct": 100.0
+  }
+}

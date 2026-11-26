@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard Pemantauan Hidrologi & Peringatan Dini Banjir — DAS Air Bengkulu</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Dashboard Pemantauan Hidrologi &amp; Peringatan Dini Banjir — DAS Air Bengkulu</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root {
@@ -31,9 +30,7 @@
       --accent-telemetry: #60A5FA;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       background-color: var(--bg-main);
@@ -59,15 +56,6 @@
       border-color: var(--border-slate);
     }
 
-    .text-primary-ui {
-      color: var(--text-main);
-    }
-
-    .text-secondary-ui {
-      color: var(--text-muted);
-    }
-
-    /* Custom subtle range slider */
     input[type="range"].telemetry-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -88,28 +76,16 @@
       background: #CBD5E1;
       border: 2px solid #0F172A;
       cursor: pointer;
-      transition: background-color 0.15s ease;
     }
 
     input[type="range"].telemetry-slider::-webkit-slider-thumb:hover {
       background: #F8FAFC;
     }
 
-    /* Subtle scrollbar for log terminal */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0F172A;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #334155;
-      border-radius: 3px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #475569;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0F172A; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
     .water-fill-transition {
       transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
@@ -132,7 +108,7 @@
           </svg>
         </div>
         <div>
-          <div class="flex items-center gap-2.5">
+          <div class="flex items-center gap-2.5 flex-wrap">
             <h1 class="text-sm font-semibold tracking-wide uppercase text-[#F8FAFC]">
               Sistem Peringatan Dini Banjir &amp; Pemantau Laju Air
             </h1>
@@ -141,27 +117,26 @@
             </span>
           </div>
           <p class="text-xs text-[#94A3B8] mt-0.5">
-            Node Perangkat: <span class="font-mono text-[#F8FAFC]">ESP32-DevKit-C-V4</span> · Sensor: <span class="font-mono text-[#F8FAFC]">HC-SR04 (Tinggi Tiang 100.0 cm)</span>
+            Node: <span class="font-mono text-[#F8FAFC]">esp32-unib-kel05-node01</span> · Multi-Sensor: <span class="font-mono text-[#F8FAFC]">HC-SR04 + DHT22</span>
           </p>
         </div>
       </div>
 
-      <!-- Right Telemetry Controls -->
+      <!-- Right Telemetry & Auth Controls -->
       <div class="flex flex-wrap items-center gap-2.5">
         <div class="panel-inset px-3 py-1.5 flex items-center gap-2 text-xs">
           <span id="connDot" class="w-2 h-2 rounded-full bg-amber-400/80"></span>
           <span class="text-[#94A3B8]">Sumber:</span>
-          <span id="dataSourceBadge" class="font-mono text-[#F8FAFC]">MENUNGGU WOKWI (SIMULASI LOKAL)</span>
+          <span id="dataSourceBadge" class="font-mono text-[#F8FAFC]">SIMULASI LOKAL</span>
           <span class="text-[#334155]">|</span>
-          <span class="text-[#94A3B8]">Sampel:</span>
-          <span id="headerSampleCount" class="font-mono text-[#F8FAFC]">5/5</span>
+          <span class="text-[#94A3B8]">Buffer:</span>
+          <span id="headerBufferCount" class="font-mono text-[#F8FAFC]">0</span>
         </div>
 
         <button id="btnAudioToggle" type="button" class="panel-card px-3 py-1.5 text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] hover:border-slate-500 transition flex items-center gap-1.5">
-          <svg id="iconAudioMute" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <line x1="23" y1="9" x2="17" y2="15"></line>
-            <line x1="17" y1="9" x2="23" y2="15"></line>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
           </svg>
           <span id="labelAudioToggle">Buzzer Audio: Nonaktif</span>
         </button>
@@ -173,6 +148,14 @@
           </svg>
           <span id="labelPauseSim">Jeda Pemantauan</span>
         </button>
+
+        <button id="btnOpenAuthModal" type="button" class="panel-card px-3 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-slate-500 transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-[#94A3B8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span id="labelAuthBtn">Login Operator</span>
+        </button>
       </div>
     </div>
   </header>
@@ -180,8 +163,8 @@
   <!-- Main Workspace Container -->
   <main class="max-w-[1440px] mx-auto px-6 py-6 space-y-6">
 
-    <!-- ROW 1: 4 Primary KPI Metric Cards -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <!-- ROW 1: 5 Primary Multi-Sensor KPI Metric Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
 
       <!-- KPI 1: Tinggi Muka Air -->
       <div class="panel-card p-4 flex flex-col justify-between">
@@ -194,16 +177,16 @@
         <div class="my-3 flex items-baseline gap-2">
           <span id="kpiWaterHeight" class="text-3xl font-semibold font-mono tracking-tight text-[#F8FAFC]">20.0</span>
           <span class="text-sm font-mono text-[#94A3B8]">cm</span>
-          <span id="kpiWaterPercent" class="ml-auto text-xs font-mono text-[#94A3B8]">20.0% kapasitas</span>
+          <span id="kpiWaterPercent" class="ml-auto text-xs font-mono text-[#94A3B8]">20.0%</span>
         </div>
         <div class="space-y-1.5">
-          <div class="w-full h-1.5 bg-[#0F172A] rounded-full overflow-hidden border border-[#334155] relative">
+          <div class="w-full h-1.5 bg-[#0F172A] rounded-full overflow-hidden border border-[#334155]">
             <div id="kpiWaterBar" class="h-full bg-[#60A5FA] transition-all duration-300" style="width: 20%;"></div>
           </div>
           <div class="flex justify-between text-xs text-[#94A3B8] font-mono">
-            <span>Dasar: 0 cm</span>
-            <span>Waspada: 40 cm</span>
-            <span>Bahaya: 70 cm</span>
+            <span>0 cm</span>
+            <span>Waspada 40</span>
+            <span>Bahaya 70</span>
           </div>
         </div>
       </div>
@@ -211,26 +194,26 @@
       <!-- KPI 2: Jarak Sensor HC-SR04 -->
       <div class="panel-card p-4 flex flex-col justify-between">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-medium uppercase tracking-wider text-[#94A3B8]">Jarak Sensor (HC-SR04)</span>
+          <span class="text-xs font-medium uppercase tracking-wider text-[#94A3B8]">Jarak HC-SR04</span>
           <svg class="w-4 h-4 text-[#94A3B8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            <path d="M12 2v20M5 12h14"></path>
           </svg>
         </div>
         <div class="my-3 flex items-baseline gap-2">
           <span id="kpiSensorDistance" class="text-3xl font-semibold font-mono tracking-tight text-[#F8FAFC]">80.0</span>
           <span class="text-sm font-mono text-[#94A3B8]">cm</span>
-          <span id="kpiPulseUs" class="ml-auto text-xs font-mono text-[#94A3B8]">4640 µs</span>
+          <span id="kpiPulseUs" class="ml-auto text-xs font-mono text-[#94A3B8]">4640 us</span>
         </div>
         <div class="flex items-center justify-between text-xs text-[#94A3B8] pt-2 border-t divider-slate">
-          <span>Pin: <code class="font-mono text-[#F8FAFC]">TRIG 5 / ECHO 18</code></span>
-          <span class="font-mono">Tiang: 100.0 cm</span>
+          <span>Pin: <code class="font-mono text-[#F8FAFC]">5 / 18</code></span>
+          <span class="font-mono">Tiang: 100 cm</span>
         </div>
       </div>
 
-      <!-- KPI 3: Laju Perubahan Muka Air (Rate of Rise) -->
+      <!-- KPI 3: Laju Perubahan Muka Air -->
       <div class="panel-card p-4 flex flex-col justify-between">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-medium uppercase tracking-wider text-[#94A3B8]">Laju Kenaikan Air</span>
+          <span class="text-xs font-medium uppercase tracking-wider text-[#94A3B8]">Laju Kenaikan</span>
           <svg class="w-4 h-4 text-[#94A3B8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
             <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
             <polyline points="16 7 22 7 22 13"></polyline>
@@ -238,18 +221,43 @@
         </div>
         <div class="my-3 flex items-baseline gap-2">
           <span id="kpiRateOfRise" class="text-3xl font-semibold font-mono tracking-tight text-[#F8FAFC]">0.0</span>
-          <span class="text-sm font-mono text-[#94A3B8]">cm/menit</span>
+          <span class="text-sm font-mono text-[#94A3B8]">cm/m</span>
           <span id="kpiRateBadge" class="ml-auto text-xs font-mono px-2 py-0.5 rounded bg-[#0F172A] border border-[#334155] text-[#94A3B8]">
             STABIL
           </span>
         </div>
         <div class="flex items-center justify-between text-xs text-[#94A3B8] pt-2 border-t divider-slate">
-          <span>Jendela: 5 sampel terakhir</span>
-          <span>Ambang Cepat: <code class="font-mono text-[#F8FAFC]">&ge; 30.0</code></span>
+          <span>Sampel: <span id="headerSampleCount" class="font-mono text-[#F8FAFC]">5/5</span></span>
+          <span>Cepat: <code class="font-mono text-[#F8FAFC]">&ge;30.0</code></span>
         </div>
       </div>
 
-      <!-- KPI 4: Status Peringatan Sistem -->
+      <!-- KPI 4: Kondisi Lingkungan DHT22 -->
+      <div class="panel-card p-4 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium uppercase tracking-wider text-[#94A3B8]">Cuaca Pos (DHT22)</span>
+          <svg class="w-4 h-4 text-[#94A3B8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+          </svg>
+        </div>
+        <div class="my-3 flex items-baseline gap-3">
+          <div>
+            <span id="kpiSuhuC" class="text-2xl font-semibold font-mono text-[#F8FAFC]">28.5</span>
+            <span class="text-xs font-mono text-[#94A3B8]">C</span>
+          </div>
+          <span class="text-[#334155]">/</span>
+          <div>
+            <span id="kpiKelembaban" class="text-2xl font-semibold font-mono text-[#F8FAFC]">78.0</span>
+            <span class="text-xs font-mono text-[#94A3B8]">%</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-xs text-[#94A3B8] pt-2 border-t divider-slate">
+          <span>Pin: <code class="font-mono text-[#F8FAFC]">GPIO 4</code></span>
+          <span id="kpiWeatherTag" class="font-mono text-[#94A3B8]">Normal</span>
+        </div>
+      </div>
+
+      <!-- KPI 5: Status Peringatan Sistem -->
       <div class="panel-card p-4 flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-xs font-medium uppercase tracking-wider text-[#94A3B8]">Status Peringatan</span>
@@ -258,40 +266,40 @@
           </svg>
         </div>
         <div class="my-3 flex items-center justify-between">
-          <span id="kpiStatusLabel" class="text-2xl font-semibold tracking-wide font-mono px-3 py-1 rounded" style="color: var(--status-safe-fg); background: var(--status-safe-bg); border: 1px solid var(--status-safe-border);">
+          <span id="kpiStatusLabel" class="text-xl font-semibold tracking-wide font-mono px-2.5 py-1 rounded" style="color: var(--status-safe-fg); background: var(--status-safe-bg); border: 1px solid var(--status-safe-border);">
             AMAN
           </span>
           <div class="text-right">
-            <div class="text-xs text-[#94A3B8]">Rentang Aktif</div>
-            <div id="kpiStatusRange" class="text-xs font-mono text-[#F8FAFC] mt-0.5">0.0 – 39.9 cm</div>
+            <div class="text-xs text-[#94A3B8]">Rentang</div>
+            <div id="kpiStatusRange" class="text-xs font-mono text-[#F8FAFC] mt-0.5">0.0–39.9 cm</div>
           </div>
         </div>
         <div class="flex items-center justify-between text-xs text-[#94A3B8] pt-2 border-t divider-slate">
-          <span>LED Aktif: <code id="kpiActiveLed" class="font-mono text-[#F8FAFC]">HIJAU (GPIO 25)</code></span>
-          <span id="kpiBuzzerFreq" class="font-mono text-[#94A3B8]">Buzzer: 0 Hz</span>
+          <span id="kpiActiveLed" class="font-mono text-[#F8FAFC]">LED HIJAU</span>
+          <span id="kpiBuzzerFreq" class="font-mono text-[#94A3B8]">0 Hz</span>
         </div>
       </div>
 
     </section>
 
-    <!-- ROW 2: Time-Series Telemetry Chart (8 cols) + River Cross-Section & Control Panel (4 cols) -->
+    <!-- ROW 2: Hydrograph Chart (8 cols) + Cross-Section & Simulator Controls (4 cols) -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-      <!-- Left 8 Cols: Real-Time Hydrograph & Rate Chart -->
-      <div class="lg:col-span-8 panel-card p-5 flex flex-col justify-between">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b divider-slate">
+      <!-- Left 8 Cols: Real-Time Hydrograph & Analytics Strip -->
+      <div class="lg:col-span-8 panel-card p-5 flex flex-col justify-between space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b divider-slate">
           <div>
             <h2 class="text-sm font-semibold text-[#F8FAFC] uppercase tracking-wider">
-              Hidrograf Tinggi Muka Air &amp; Tren Laju Kenaikan
+              Hidrograf Tinggi Muka Air &amp; Analitik Ringkas
             </h2>
             <p class="text-xs text-[#94A3B8] mt-0.5">
-              Rekaman deret waktu (60 detik terakhir) dengan referensi batas Waspada (40.0 cm) dan Bahaya (70.0 cm)
+              Deret waktu 60 sampel terakhir dengan garis ambang Waspada (40.0 cm) dan Bahaya (70.0 cm)
             </p>
           </div>
           <div class="flex items-center gap-4 text-xs">
             <div class="flex items-center gap-1.5">
               <span class="w-3 h-0.5 bg-[#60A5FA] inline-block"></span>
-              <span class="text-[#94A3B8]">Tinggi Air (cm)</span>
+              <span class="text-[#94A3B8]">Tinggi Air</span>
             </div>
             <div class="flex items-center gap-1.5">
               <span class="w-3 h-0.5 border-t border-dashed border-amber-400/70 inline-block"></span>
@@ -304,119 +312,115 @@
           </div>
         </div>
 
+        <!-- Simple Analytics Summary Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="panel-inset p-3">
+            <div class="text-[#94A3B8]">Min / Rata-rata / Maks</div>
+            <div id="statMinAvgMax" class="font-mono text-sm font-semibold text-[#F8FAFC] mt-1">20.0 / 20.0 / 20.0 cm</div>
+          </div>
+          <div class="panel-inset p-3">
+            <div class="text-[#94A3B8]">Puncak Laju Kenaikan</div>
+            <div id="statPeakRate" class="font-mono text-sm font-semibold text-[#F8FAFC] mt-1">0.0 cm/mnt</div>
+          </div>
+          <div class="panel-inset p-3">
+            <div class="text-[#94A3B8]">Estimasi ke Waspada (40 cm)</div>
+            <div id="statEtaWaspada" class="font-mono text-sm font-semibold text-[#94A3B8] mt-1">Stabil / Tidak Naik</div>
+          </div>
+          <div class="panel-inset p-3">
+            <div class="text-[#94A3B8]">Estimasi ke Bahaya (70 cm)</div>
+            <div id="statEtaBahaya" class="font-mono text-sm font-semibold text-[#94A3B8] mt-1">Stabil / Tidak Naik</div>
+          </div>
+        </div>
+
         <!-- Canvas Container -->
-        <div class="relative my-4 w-full h-[300px] panel-inset p-3">
+        <div class="relative w-full h-[270px] panel-inset p-3">
           <canvas id="telemetryChart" class="w-full h-full block"></canvas>
         </div>
 
-        <!-- 5-Sample Sliding Window Buffer Strip (matches rTinggi[5] in main.cpp) -->
+        <!-- 5-Sample Buffer Strip -->
         <div class="pt-3 border-t divider-slate flex flex-wrap items-center justify-between gap-3 text-xs">
-          <span class="text-[#94A3B8] font-medium">Buffer Riwayat 5 Sampel Terakhir (<code class="font-mono text-[#F8FAFC]">rTinggi[5]</code>):</span>
-          <div id="sampleBufferContainer" class="flex items-center gap-2 font-mono">
+          <span class="text-[#94A3B8] font-medium">Buffer 5 Sampel Terakhir (<code class="font-mono text-[#F8FAFC]">rTinggi[5]</code>):</span>
+          <div id="sampleBufferContainer" class="flex flex-wrap items-center gap-2 font-mono">
             <span class="px-2 py-1 rounded bg-[#0F172A] border border-[#334155] text-[#94A3B8]">[0] 20.0 cm</span>
-            <span class="px-2 py-1 rounded bg-[#0F172A] border border-[#334155] text-[#94A3B8]">[1] 20.0 cm</span>
-            <span class="px-2 py-1 rounded bg-[#0F172A] border border-[#334155] text-[#94A3B8]">[2] 20.0 cm</span>
-            <span class="px-2 py-1 rounded bg-[#0F172A] border border-[#334155] text-[#94A3B8]">[3] 20.0 cm</span>
-            <span class="px-2 py-1 rounded bg-[#0F172A] border border-[#334155] text-[#F8FAFC]">[4] 20.0 cm</span>
           </div>
         </div>
       </div>
 
       <!-- Right 4 Cols: Cross-Section Gauge & Simulation Control -->
-      <div class="lg:col-span-4 panel-card p-5 flex flex-col justify-between space-y-5">
+      <div class="lg:col-span-4 panel-card p-5 flex flex-col justify-between space-y-4">
         <div class="pb-3 border-b divider-slate flex items-center justify-between">
           <div>
             <h2 class="text-sm font-semibold text-[#F8FAFC] uppercase tracking-wider">
               Penampang Pos Pantau &amp; Simulator
             </h2>
             <p class="text-xs text-[#94A3B8] mt-0.5">
-              Visualisasi tiang sensor 100.0 cm &amp; penguji skenario
+              Tinggi sensor 100.0 cm &amp; penguji multi-sensor
             </p>
           </div>
-          <span class="text-xs font-mono text-[#94A3B8]">HC-SR04</span>
+          <span class="text-xs font-mono text-[#94A3B8]">NODE-01</span>
         </div>
 
-        <!-- Architectural Tank / River Cross Section -->
-        <div class="panel-inset p-4 flex flex-col items-center">
-          <!-- Sensor Head Bar -->
+        <!-- Tank Gauge -->
+        <div class="panel-inset p-3.5 flex flex-col items-center">
           <div class="w-full flex items-center justify-between text-xs text-[#94A3B8] mb-2 font-mono">
             <span>POSISI SENSOR: 100.0 cm</span>
             <span id="tankDistanceLabel" class="text-[#F8FAFC]">Jarak: 80.0 cm</span>
           </div>
 
-          <div class="w-36 h-7 rounded bg-[#1E293B] border border-[#334155] flex items-center justify-between px-3 text-xs font-mono text-[#F8FAFC]">
-            <span class="w-2.5 h-2.5 rounded-full border border-[#94A3B8]"></span>
-            <span>HC-SR04</span>
-            <span class="w-2.5 h-2.5 rounded-full border border-[#94A3B8]"></span>
-          </div>
-
-          <!-- Water Column Gauge -->
-          <div class="w-full h-44 border-x border-b border-[#334155] bg-[#0F172A] relative overflow-hidden flex flex-col justify-end mt-1 rounded-b">
-            <!-- Ultrasonic measurement beam -->
-            <div class="absolute inset-x-0 top-0 flex justify-center pointer-events-none z-10">
-              <div class="h-44 border-l border-dashed border-slate-600"></div>
+          <div class="w-full h-36 border border-[#334155] bg-[#0F172A] relative overflow-hidden flex flex-col justify-end rounded">
+            <div class="absolute w-full border-t border-dashed border-red-400/50 z-10 flex justify-between px-2" style="bottom: 70%;">
+              <span class="text-xs font-mono text-red-300/80 bg-[#0F172A]/80 px-1 -mt-3">BAHAYA (70 cm)</span>
             </div>
-
-            <!-- Threshold Line: BAHAYA 70.0 cm -->
-            <div class="absolute w-full border-t border-dashed border-red-400/50 z-10 flex justify-between items-center px-2" style="bottom: 70%;">
-              <span class="text-xs font-mono text-red-300/80 bg-[#0F172A]/80 px-1 -mt-4">BAHAYA (70.0 cm)</span>
-              <span class="text-xs font-mono text-[#94A3B8] bg-[#0F172A]/80 px-1 -mt-4">Jarak: 30.0 cm</span>
+            <div class="absolute w-full border-t border-dashed border-amber-400/50 z-10 flex justify-between px-2" style="bottom: 40%;">
+              <span class="text-xs font-mono text-amber-300/80 bg-[#0F172A]/80 px-1 -mt-3">WASPADA (40 cm)</span>
             </div>
-
-            <!-- Threshold Line: WASPADA 40.0 cm -->
-            <div class="absolute w-full border-t border-dashed border-amber-400/50 z-10 flex justify-between items-center px-2" style="bottom: 40%;">
-              <span class="text-xs font-mono text-amber-300/80 bg-[#0F172A]/80 px-1 -mt-4">WASPADA (40.0 cm)</span>
-              <span class="text-xs font-mono text-[#94A3B8] bg-[#0F172A]/80 px-1 -mt-4">Jarak: 60.0 cm</span>
-            </div>
-
-            <!-- Water Fill Bar -->
             <div id="visualWaterFill" class="water-fill-transition w-full relative z-0 flex items-center justify-center border-t border-[#60A5FA]/50" style="height: 20%; background-color: rgba(96, 165, 250, 0.22);">
-              <span id="visualWaterText" class="text-xs font-mono font-semibold text-[#F8FAFC] bg-[#0F172A]/70 px-2 py-0.5 rounded border border-[#334155]">
+              <span id="visualWaterText" class="text-xs font-mono font-semibold text-[#F8FAFC] bg-[#0F172A]/75 px-2 py-0.5 rounded border border-[#334155]">
                 Tinggi Air: 20.0 cm
               </span>
             </div>
           </div>
-
-          <div class="w-full flex justify-between text-xs font-mono text-[#94A3B8] mt-1.5">
-            <span>DASAR SUNGAI (0.0 cm)</span>
-            <span>JARAK MAKS (100.0 cm)</span>
-          </div>
         </div>
 
-        <!-- Interactive Slider & Scenario Presets -->
-        <div class="space-y-3 pt-1">
-          <div class="flex items-center justify-between text-xs">
-            <label for="sliderJarak" class="text-[#94A3B8] font-medium">Uji Jarak Sensor HC-SR04:</label>
-            <span class="font-mono text-[#F8FAFC]">
-              Jarak <span id="ctrlJarakVal">80.0</span> cm &rarr; Tinggi <span id="ctrlTinggiVal">20.0</span> cm
-            </span>
+        <!-- Sliders -->
+        <div class="space-y-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <label for="sliderJarak" class="text-[#94A3B8]">Uji Jarak HC-SR04:</label>
+              <span class="font-mono text-[#F8FAFC]">Jarak <span id="ctrlJarakVal">80.0</span> cm</span>
+            </div>
+            <input id="sliderJarak" type="range" min="0" max="100" step="0.5" value="80" class="telemetry-slider" />
           </div>
 
-          <input id="sliderJarak" type="range" min="0" max="100" step="0.5" value="80" class="telemetry-slider" />
-
-          <div class="flex justify-between text-xs font-mono text-[#94A3B8]">
-            <span>0 cm (Air 100 cm)</span>
-            <span>30 cm</span>
-            <span>60 cm</span>
-            <span>100 cm (Air 0 cm)</span>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <label for="sliderSuhu" class="text-[#94A3B8]">Suhu DHT22:</label>
+                <span id="ctrlSuhuVal" class="font-mono text-[#F8FAFC]">28.5 C</span>
+              </div>
+              <input id="sliderSuhu" type="range" min="18" max="45" step="0.5" value="28.5" class="telemetry-slider" />
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <label for="sliderHum" class="text-[#94A3B8]">Kelembaban:</label>
+                <span id="ctrlHumVal" class="font-mono text-[#F8FAFC]">78.0 %</span>
+              </div>
+              <input id="sliderHum" type="range" min="30" max="100" step="1" value="78" class="telemetry-slider" />
+            </div>
           </div>
 
-          <div class="pt-2 grid grid-cols-2 gap-2">
-            <button type="button" onclick="applyPresetDistance(80)" class="panel-inset px-2.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-slate-500 transition text-left flex items-center justify-between">
-              <span>Status Aman</span>
-              <span class="font-mono text-[#94A3B8]">Jarak 80 cm</span>
+          <div class="pt-1 grid grid-cols-2 gap-2">
+            <button type="button" onclick="applyPresetDistance(80)" class="panel-inset px-2.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-slate-500 transition flex justify-between">
+              <span>Aman</span><span class="font-mono text-[#94A3B8]">80 cm</span>
             </button>
-            <button type="button" onclick="applyPresetDistance(50)" class="panel-inset px-2.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-slate-500 transition text-left flex items-center justify-between">
-              <span>Status Waspada</span>
-              <span class="font-mono text-[#94A3B8]">Jarak 50 cm</span>
+            <button type="button" onclick="applyPresetDistance(50)" class="panel-inset px-2.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-slate-500 transition flex justify-between">
+              <span>Waspada</span><span class="font-mono text-[#94A3B8]">50 cm</span>
             </button>
-            <button type="button" onclick="applyPresetDistance(20)" class="panel-inset px-2.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-slate-500 transition text-left flex items-center justify-between">
-              <span>Status Bahaya</span>
-              <span class="font-mono text-[#94A3B8]">Jarak 20 cm</span>
+            <button type="button" onclick="applyPresetDistance(20)" class="panel-inset px-2.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-slate-500 transition flex justify-between">
+              <span>Bahaya</span><span class="font-mono text-[#94A3B8]">20 cm</span>
             </button>
-            <button id="btnFloodSim" type="button" onclick="toggleRapidRise()" class="panel-inset px-2.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-slate-500 transition text-left flex items-center justify-between">
-              <span id="labelFloodSim">Uji Naik Cepat</span>
-              <span class="font-mono text-[#94A3B8]">+36 cm/m</span>
+            <button id="btnFloodSim" type="button" onclick="toggleRapidRise()" class="panel-inset px-2.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-slate-500 transition flex justify-between">
+              <span id="labelFloodSim">Uji Naik Cepat</span><span class="font-mono text-[#94A3B8]">+36/m</span>
             </button>
           </div>
         </div>
@@ -424,118 +428,72 @@
 
     </section>
 
-    <!-- ROW 3: Hardware Actuator Status & Threshold Matrix (5 cols) + Serial Telemetry Terminal (7 cols) -->
+    <!-- ROW 3: Alerting & Operator Actions (5 cols) + Hardware GPIO & Serial Telemetry (7 cols) -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-      <!-- Left 5 Cols: Hardware GPIO State & Threshold Specification -->
-      <div class="lg:col-span-5 panel-card p-5 space-y-5">
-        <div class="pb-3 border-b divider-slate flex items-center justify-between">
+      <!-- Left 5 Cols: Alert Feed + Remote Command -->
+      <div class="lg:col-span-5 panel-card p-5 flex flex-col justify-between space-y-4">
+        <div class="pb-3 border-b divider-slate flex items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-semibold text-[#F8FAFC] uppercase tracking-wider">
-              Status Perangkat Keras &amp; Matriks Ambang Batas
+              Riwayat Peringatan &amp; Kendali Aktuator
             </h2>
             <p class="text-xs text-[#94A3B8] mt-0.5">
-              Kondisi aktual pin GPIO ESP32 dan aturan klasifikasi status
+              Alerting real-time dengan konfirmasi operator (Ack) dan kendali buzzer jarak jauh
             </p>
           </div>
-          <span class="text-xs font-mono text-[#94A3B8]">GPIO OUT</span>
+          <button id="btnMuteRemote" type="button" onclick="toggleRemoteBuzzer()" class="panel-inset px-2.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-slate-500 transition">
+            Mute Buzzer
+          </button>
         </div>
 
-        <!-- 3 LED Indicators + Buzzer Card -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <!-- LED Hijau -->
-          <div id="cardLedGreen" class="panel-inset p-3 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-mono text-[#94A3B8]">GPIO 25</span>
-              <span id="dotLedGreen" class="w-3 h-3 rounded-full bg-emerald-400"></span>
-            </div>
-            <div class="mt-3">
-              <div class="text-xs font-semibold text-[#F8FAFC]">LED Hijau</div>
-              <div id="stateLedGreen" class="text-xs font-mono text-[#94A3B8] mt-0.5">HIGH (Aktif)</div>
-            </div>
-          </div>
-
-          <!-- LED Kuning -->
-          <div id="cardLedYellow" class="panel-inset p-3 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-mono text-[#94A3B8]">GPIO 26</span>
-              <span id="dotLedYellow" class="w-3 h-3 rounded-full bg-slate-700"></span>
-            </div>
-            <div class="mt-3">
-              <div class="text-xs font-semibold text-[#F8FAFC]">LED Kuning</div>
-              <div id="stateLedYellow" class="text-xs font-mono text-[#94A3B8] mt-0.5">LOW (Mati)</div>
-            </div>
-          </div>
-
-          <!-- LED Merah -->
-          <div id="cardLedRed" class="panel-inset p-3 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-mono text-[#94A3B8]">GPIO 27</span>
-              <span id="dotLedRed" class="w-3 h-3 rounded-full bg-slate-700"></span>
-            </div>
-            <div class="mt-3">
-              <div class="text-xs font-semibold text-[#F8FAFC]">LED Merah</div>
-              <div id="stateLedRed" class="text-xs font-mono text-[#94A3B8] mt-0.5">LOW (Mati)</div>
-            </div>
-          </div>
-
-          <!-- Buzzer -->
-          <div id="cardBuzzer" class="panel-inset p-3 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-mono text-[#94A3B8]">GPIO 33</span>
-              <span id="dotBuzzer" class="w-3 h-3 rounded-full bg-slate-700"></span>
-            </div>
-            <div class="mt-3">
-              <div class="text-xs font-semibold text-[#F8FAFC]">Buzzer</div>
-              <div id="stateBuzzer" class="text-xs font-mono text-[#94A3B8] mt-0.5">noTone (0 Hz)</div>
-            </div>
-          </div>
+        <!-- Alerts Feed -->
+        <div id="alertsFeedContainer" class="panel-inset p-3 h-[210px] overflow-y-auto space-y-2 text-xs">
+          <div class="text-[#94A3B8] py-6 text-center">Belum ada peringatan aktif. Sistem dalam kondisi AMAN.</div>
         </div>
 
-        <!-- Threshold Specification Table -->
-        <div class="overflow-x-auto panel-inset">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="border-b divider-slate text-[#94A3B8] uppercase">
-                <th class="py-2.5 px-3 font-medium">Status</th>
-                <th class="py-2.5 px-3 font-medium">Tinggi Air</th>
-                <th class="py-2.5 px-3 font-medium">Jarak Sensor</th>
-                <th class="py-2.5 px-3 font-medium">Respons Aktuator</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divider-slate font-mono">
-              <tr id="rowSpecSafe">
-                <td class="py-2.5 px-3 font-semibold text-emerald-300">AMAN</td>
-                <td class="py-2.5 px-3 text-[#F8FAFC]">0.0 – 39.9 cm</td>
-                <td class="py-2.5 px-3 text-[#94A3B8]">&gt; 60.0 cm</td>
-                <td class="py-2.5 px-3 text-[#94A3B8]">Hijau ON · Buzzer OFF</td>
-              </tr>
-              <tr id="rowSpecWarn">
-                <td class="py-2.5 px-3 font-semibold text-amber-300">WASPADA</td>
-                <td class="py-2.5 px-3 text-[#F8FAFC]">40.0 – 69.9 cm</td>
-                <td class="py-2.5 px-3 text-[#94A3B8]">30.1 – 60.0 cm</td>
-                <td class="py-2.5 px-3 text-[#94A3B8]">Kuning ON · Bip 1000 Hz</td>
-              </tr>
-              <tr id="rowSpecCrit">
-                <td class="py-2.5 px-3 font-semibold text-red-300">BAHAYA</td>
-                <td class="py-2.5 px-3 text-[#F8FAFC]">&ge; 70.0 cm</td>
-                <td class="py-2.5 px-3 text-[#94A3B8]">&le; 30.0 cm</td>
-                <td class="py-2.5 px-3 text-[#94A3B8]">Merah ON · Bip 2000 Hz</td>
-              </tr>
-            </tbody>
-          </table>
+        <!-- Hardware GPIO Status Strip -->
+        <div class="grid grid-cols-4 gap-2 text-xs">
+          <div class="panel-inset p-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[#94A3B8]">GPIO 25</span>
+              <span id="dotLedGreen" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            </div>
+            <div class="font-medium text-[#F8FAFC] mt-1">Hijau</div>
+          </div>
+          <div class="panel-inset p-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[#94A3B8]">GPIO 26</span>
+              <span id="dotLedYellow" class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+            </div>
+            <div class="font-medium text-[#F8FAFC] mt-1">Kuning</div>
+          </div>
+          <div class="panel-inset p-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[#94A3B8]">GPIO 27</span>
+              <span id="dotLedRed" class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+            </div>
+            <div class="font-medium text-[#F8FAFC] mt-1">Merah</div>
+          </div>
+          <div class="panel-inset p-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[#94A3B8]">GPIO 33</span>
+              <span id="dotBuzzer" class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+            </div>
+            <div id="stateBuzzer" class="font-medium text-[#F8FAFC] mt-1">0 Hz</div>
+          </div>
         </div>
       </div>
 
-      <!-- Right 7 Cols: Live Serial Monitor Output (115200 baud) -->
+      <!-- Right 7 Cols: Live Telemetry Log -->
       <div class="lg:col-span-7 panel-card p-5 flex flex-col justify-between space-y-4">
         <div class="pb-3 border-b divider-slate flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-semibold text-[#F8FAFC] uppercase tracking-wider">
-              Log Telemetri Serial (<code class="font-mono text-xs text-[#94A3B8]">115200 baud</code>)
+              Log Telemetri Multi-Sensor (<code class="font-mono text-xs text-[#94A3B8]">115200 baud / JSON</code>)
             </h2>
             <p class="text-xs text-[#94A3B8] mt-0.5">
-              Format keluaran langsung dari <code class="font-mono text-[#F8FAFC]">firmware/src/main.cpp</code>
+              Sinkronisasi langsung dengan Backend REST API (<code class="font-mono text-[#F8FAFC]">:8000</code>), Edge Gateway (<code class="font-mono text-[#F8FAFC]">:8080</code>), atau Simulasi Lokal
             </p>
           </div>
           <div class="flex items-center gap-2">
@@ -548,19 +506,10 @@
           </div>
         </div>
 
-        <!-- Serial Log Output Container -->
         <div id="serialLogBox" class="panel-inset p-3.5 h-[250px] overflow-y-auto font-mono text-xs space-y-1.5 leading-relaxed">
-          <div class="text-[#94A3B8]">================================================================</div>
-          <div class="text-[#F8FAFC]">  SISTEM PERINGATAN DINI BANJIR &amp; PEMANTAU LAJU KENAIKAN AIR</div>
-          <div class="text-[#94A3B8]">================================================================</div>
-          <div class="text-[#94A3B8]">Tinggi Tiang Sensor : 100.0 cm dari dasar sungai</div>
-          <div class="text-[#94A3B8]">  [AMAN]    LED Hijau  : Tinggi  0.0 - 39.9 cm (Jarak &gt; 60.0 cm)</div>
-          <div class="text-[#94A3B8]">  [WASPADA] LED Kuning : Tinggi 40.0 - 69.9 cm (Jarak 30.1 - 60.0 cm)</div>
-          <div class="text-[#94A3B8]">  [BAHAYA]  LED Merah  : Tinggi &ge; 70.0 cm     (Jarak &le; 30.0 cm)</div>
-          <div class="text-[#94A3B8]">================================================================</div>
+          <div class="text-[#94A3B8]">[INIT] Dashboard Hidrologi DAS Air Bengkulu siap. Menghubungi layanan telemetri...</div>
         </div>
 
-        <!-- Footer Summary Bar -->
         <div class="pt-2 border-t divider-slate flex flex-wrap items-center justify-between text-xs text-[#94A3B8] font-mono">
           <span id="logCounterText">Total Paket: 0 baris</span>
           <span id="lastTimestampText">Pembaruan Terakhir: --:--:--</span>
@@ -571,8 +520,34 @@
 
   </main>
 
+  <!-- Modal Login Operator JWT -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="panel-card w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between border-b divider-slate pb-3">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-[#F8FAFC]">Autentikasi Operator (JWT)</h3>
+        <button type="button" onclick="closeAuthModal()" class="text-xs text-[#94A3B8] hover:text-[#F8FAFC]">Tutup</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-[#94A3B8] mb-1">Username</label>
+          <input id="loginUsername" type="text" value="operator" class="w-full panel-inset px-3 py-2 text-[#F8FAFC] outline-none focus:border-slate-400" />
+        </div>
+        <div>
+          <label class="block text-[#94A3B8] mb-1">Password</label>
+          <input id="loginPassword" type="password" value="operator123" class="w-full panel-inset px-3 py-2 text-[#F8FAFC] outline-none focus:border-slate-400" />
+        </div>
+        <div id="loginFeedback" class="text-xs text-[#94A3B8]">
+          Default: operator / operator123 (atau admin / admin123)
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeAuthModal()" class="panel-inset px-3 py-2 text-xs text-[#94A3B8] hover:text-[#F8FAFC]">Batal</button>
+        <button type="button" onclick="submitJwtLogin()" class="px-4 py-2 rounded text-xs font-semibold bg-[#1E293B] border border-[#60A5FA] text-[#F8FAFC] hover:bg-slate-700 transition">Masuk</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // --- KONSTANTA SISTEM (Sesuai firmware/src/main.cpp) ---
     const TINGGI_SENSOR_CM    = 100.0;
     const BATAS_WASPADA_CM    = 40.0;
     const BATAS_BAHAYA_CM     = 70.0;
@@ -581,32 +556,40 @@
     const JUMLAH_SAMPEL       = 5;
     const MAX_CHART_POINTS    = 60;
 
-    // --- STATE PEMANTAUAN ---
     let rTinggi = new Array(JUMLAH_SAMPEL).fill(20.0);
     let rWaktu  = new Array(JUMLAH_SAMPEL).fill(0);
     let terisi  = 0;
-    let status  = 0; // 0 = AMAN, 1 = WASPADA, 2 = BAHAYA
+    let status  = 0;
 
-    let currentSensorDistanceCm = 80.0; // Default 80.0 cm -> Tinggi Air = 20.0 cm
+    let currentSensorDistanceCm = 80.0;
+    let currentSuhuC = 28.5;
+    let currentHumPct = 78.0;
     let isPaused = false;
     let isRapidRiseSim = false;
+    let remoteBuzzerMuted = false;
     let totalPackets = 0;
 
-    // Riwayat untuk grafik & ekspor CSV
+    let jwtToken = localStorage.getItem('banjir_jwt') || '';
+    let jwtUser = localStorage.getItem('banjir_user') || '';
+
     const chartHistory = [];
     const csvRecords = [];
+    const localAlerts = [];
+    let localAlertId = 1;
+    let lastLocalAlertStatus = 0;
 
-    // --- WEB AUDIO API UNTUK BUZZER ---
     let audioEnabled = false;
     let audioCtx = null;
     let activeOsc = null;
     let sedangBunyi = false;
     let statusBuzzerSebelumnya = -1;
 
-    // --- REFERENSI DOM ---
     const sliderJarak = document.getElementById('sliderJarak');
+    const sliderSuhu  = document.getElementById('sliderSuhu');
+    const sliderHum   = document.getElementById('sliderHum');
     const ctrlJarakVal = document.getElementById('ctrlJarakVal');
-    const ctrlTinggiVal = document.getElementById('ctrlTinggiVal');
+    const ctrlSuhuVal  = document.getElementById('ctrlSuhuVal');
+    const ctrlHumVal   = document.getElementById('ctrlHumVal');
 
     const kpiWaterHeight = document.getElementById('kpiWaterHeight');
     const kpiWaterPercent = document.getElementById('kpiWaterPercent');
@@ -615,42 +598,105 @@
     const kpiPulseUs = document.getElementById('kpiPulseUs');
     const kpiRateOfRise = document.getElementById('kpiRateOfRise');
     const kpiRateBadge = document.getElementById('kpiRateBadge');
+    const kpiSuhuC = document.getElementById('kpiSuhuC');
+    const kpiKelembaban = document.getElementById('kpiKelembaban');
+    const kpiWeatherTag = document.getElementById('kpiWeatherTag');
     const kpiStatusLabel = document.getElementById('kpiStatusLabel');
     const kpiStatusRange = document.getElementById('kpiStatusRange');
     const kpiActiveLed = document.getElementById('kpiActiveLed');
     const kpiBuzzerFreq = document.getElementById('kpiBuzzerFreq');
+
+    const statMinAvgMax = document.getElementById('statMinAvgMax');
+    const statPeakRate = document.getElementById('statPeakRate');
+    const statEtaWaspada = document.getElementById('statEtaWaspada');
+    const statEtaBahaya = document.getElementById('statEtaBahaya');
 
     const tankDistanceLabel = document.getElementById('tankDistanceLabel');
     const visualWaterFill = document.getElementById('visualWaterFill');
     const visualWaterText = document.getElementById('visualWaterText');
     const sampleBufferContainer = document.getElementById('sampleBufferContainer');
     const headerSampleCount = document.getElementById('headerSampleCount');
+    const headerBufferCount = document.getElementById('headerBufferCount');
+    const dataSourceBadge = document.getElementById('dataSourceBadge');
+    const connDot = document.getElementById('connDot');
 
     const dotLedGreen = document.getElementById('dotLedGreen');
     const dotLedYellow = document.getElementById('dotLedYellow');
     const dotLedRed = document.getElementById('dotLedRed');
     const dotBuzzer = document.getElementById('dotBuzzer');
-    const stateLedGreen = document.getElementById('stateLedGreen');
-    const stateLedYellow = document.getElementById('stateLedYellow');
-    const stateLedRed = document.getElementById('stateLedRed');
     const stateBuzzer = document.getElementById('stateBuzzer');
 
+    const alertsFeedContainer = document.getElementById('alertsFeedContainer');
     const serialLogBox = document.getElementById('serialLogBox');
     const logCounterText = document.getElementById('logCounterText');
     const lastTimestampText = document.getElementById('lastTimestampText');
     const canvas = document.getElementById('telemetryChart');
     const ctx = canvas.getContext('2d');
 
-    // --- EVENT LISTENERS KONTROL ---
+    function updateAuthButtonLabel() {
+      const lbl = document.getElementById('labelAuthBtn');
+      lbl.textContent = jwtUser ? `Operator: ${jwtUser}` : 'Login Operator';
+    }
+    updateAuthButtonLabel();
+
+    document.getElementById('btnOpenAuthModal').addEventListener('click', () => {
+      document.getElementById('authModal').classList.remove('hidden');
+    });
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+    }
+
+    function getApiBaseUrl() {
+      if (window.location.port === '8000' || window.location.protocol === 'https:') {
+        return '';
+      }
+      return 'http://127.0.0.1:8000';
+    }
+
+    async function submitJwtLogin() {
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const fb = document.getElementById('loginFeedback');
+      try {
+        const res = await fetch(`${getApiBaseUrl()}/api/v1/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password }),
+        });
+        if (!res.ok) {
+          fb.textContent = 'Login gagal: username atau password salah.';
+          fb.className = 'text-xs text-red-300';
+          return;
+        }
+        const data = await res.json();
+        jwtToken = data.access_token;
+        jwtUser = `${data.username} (${data.role})`;
+        localStorage.setItem('banjir_jwt', jwtToken);
+        localStorage.setItem('banjir_user', jwtUser);
+        updateAuthButtonLabel();
+        closeAuthModal();
+      } catch (_) {
+        fb.textContent = 'Backend API (:8000) belum aktif. Login berlaku saat backend berjalan.';
+        fb.className = 'text-xs text-amber-300';
+      }
+    }
+
     sliderJarak.addEventListener('input', (e) => {
       currentSensorDistanceCm = parseFloat(e.target.value);
       syncSliderLabels();
+    });
+    sliderSuhu.addEventListener('input', (e) => {
+      currentSuhuC = parseFloat(e.target.value);
+      ctrlSuhuVal.textContent = `${currentSuhuC.toFixed(1)} C`;
+    });
+    sliderHum.addEventListener('input', (e) => {
+      currentHumPct = parseFloat(e.target.value);
+      ctrlHumVal.textContent = `${currentHumPct.toFixed(1)} %`;
     });
 
     function syncSliderLabels() {
       const tinggi = Math.max(0, TINGGI_SENSOR_CM - currentSensorDistanceCm);
       ctrlJarakVal.textContent = currentSensorDistanceCm.toFixed(1);
-      ctrlTinggiVal.textContent = tinggi.toFixed(1);
       tankDistanceLabel.textContent = `Jarak: ${currentSensorDistanceCm.toFixed(1)} cm`;
       visualWaterFill.style.height = `${Math.min(100, Math.max(2, tinggi))}%`;
       visualWaterText.textContent = `Tinggi Air: ${tinggi.toFixed(1)} cm`;
@@ -681,26 +727,36 @@
       }
     }
 
+    async function toggleRemoteBuzzer() {
+      remoteBuzzerMuted = !remoteBuzzerMuted;
+      const btn = document.getElementById('btnMuteRemote');
+      btn.textContent = remoteBuzzerMuted ? 'Unmute Buzzer' : 'Mute Buzzer';
+      if (remoteBuzzerMuted) stopTone();
+
+      if (jwtToken) {
+        try {
+          await fetch(`${getApiBaseUrl()}/api/v1/devices/esp32-unib-kel05-node01/command`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${jwtToken}`,
+            },
+            body: JSON.stringify({ cmd: 'mute_buzzer', value: remoteBuzzerMuted }),
+          });
+        } catch (_) {}
+      }
+    }
+
     document.getElementById('btnPauseSim').addEventListener('click', () => {
       isPaused = !isPaused;
-      const label = document.getElementById('labelPauseSim');
-      const connDot = document.getElementById('connDot');
-      if (isPaused) {
-        label.textContent = 'Lanjutkan Pemantauan';
-        connDot.className = 'w-2 h-2 rounded-full bg-amber-400/80';
-      } else {
-        label.textContent = 'Jeda Pemantauan';
-        connDot.className = 'w-2 h-2 rounded-full bg-emerald-400/80';
-      }
+      document.getElementById('labelPauseSim').textContent = isPaused ? 'Lanjutkan Pemantauan' : 'Jeda Pemantauan';
     });
 
     document.getElementById('btnAudioToggle').addEventListener('click', () => {
       audioEnabled = !audioEnabled;
       const label = document.getElementById('labelAudioToggle');
       if (audioEnabled) {
-        if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') audioCtx.resume();
         label.textContent = 'Buzzer Audio: Aktif';
       } else {
@@ -710,7 +766,7 @@
     });
 
     function startTone(freq) {
-      if (!audioEnabled || !audioCtx || activeOsc) return;
+      if (!audioEnabled || !audioCtx || activeOsc || remoteBuzzerMuted) return;
       try {
         activeOsc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
@@ -725,10 +781,7 @@
 
     function stopTone() {
       if (activeOsc) {
-        try {
-          activeOsc.stop();
-          activeOsc.disconnect();
-        } catch (_) {}
+        try { activeOsc.stop(); activeOsc.disconnect(); } catch (_) {}
         activeOsc = null;
       }
     }
@@ -739,63 +792,101 @@
 
     function exportCsvLog() {
       if (csvRecords.length === 0) return;
-      const header = 'waktu,jarak_sensor_cm,tinggi_air_cm,laju_cm_menit,info_laju,status\n';
-      const rows = csvRecords.map(r => `${r.time},${r.jarak},${r.tinggi},${r.laju},${r.infoLaju},${r.status}`).join('\n');
+      const header = 'waktu,jarak_cm,tinggi_air_cm,laju_cm_menit,suhu_c,kelembaban_pct,status\n';
+      const rows = csvRecords.map(r => `${r.time},${r.jarak},${r.tinggi},${r.laju},${r.suhu},${r.hum},${r.status}`).join('\n');
       const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'telemetri-banjir-esp32.csv';
+      a.download = 'telemetri-banjir-multisensor.csv';
       a.click();
       URL.revokeObjectURL(url);
     }
 
-    // --- UPDATE INDIKATOR LED & BUZZER (Persis main.cpp) ---
+    function renderAlertsList(alerts) {
+      if (!alerts || alerts.length === 0) {
+        alertsFeedContainer.innerHTML = '<div class="text-[#94A3B8] py-6 text-center">Belum ada peringatan aktif. Sistem dalam kondisi AMAN.</div>';
+        return;
+      }
+      alertsFeedContainer.innerHTML = alerts.slice(0, 15).map(a => {
+        const badgeStyle = a.severity === 'CRITICAL'
+          ? 'color: var(--status-crit-fg); background: var(--status-crit-bg); border: 1px solid var(--status-crit-border);'
+          : 'color: var(--status-warn-fg); background: var(--status-warn-bg); border: 1px solid var(--status-warn-border);';
+        const ackBtn = a.acknowledged
+          ? `<span class="text-xs font-mono text-emerald-300">Ack: ${a.acknowledged_by || 'operator'}</span>`
+          : `<button type="button" onclick="ackAlert(${a.id}, ${a.isLocal ? 'true' : 'false'})" class="px-2 py-0.5 rounded bg-[#1E293B] border border-[#334155] text-[#F8FAFC] hover:border-slate-400">Ack</button>`;
+        const tsShort = (a.created_at || '').slice(11, 19) || '--:--:--';
+        return `
+          <div class="p-2.5 rounded bg-[#0F172A] border border-[#334155] flex items-start justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-1.5 py-0.5 rounded font-mono text-[11px]" style="${badgeStyle}">${a.severity}</span>
+                <span class="font-mono text-[#94A3B8]">${tsShort}</span>
+              </div>
+              <div class="text-[#F8FAFC]">${a.message}</div>
+            </div>
+            <div class="shrink-0">${ackBtn}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function ackAlert(alertId, isLocal) {
+      if (isLocal) {
+        const found = localAlerts.find(x => x.id === alertId);
+        if (found) {
+          found.acknowledged = true;
+          found.acknowledged_by = jwtUser || 'operator-lokal';
+          renderAlertsList(localAlerts);
+        }
+        return;
+      }
+      if (!jwtToken) {
+        document.getElementById('authModal').classList.remove('hidden');
+        return;
+      }
+      try {
+        const res = await fetch(`${getApiBaseUrl()}/api/v1/alerts/${alertId}/ack`, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${jwtToken}` },
+        });
+        if (res.ok) await refreshBackendPanels();
+      } catch (_) {}
+    }
+
     function updateHardwareIndicators() {
       if (status === 0) {
-        dotLedGreen.className = 'w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.5)]';
-        dotLedYellow.className = 'w-3 h-3 rounded-full bg-slate-700';
-        dotLedRed.className = 'w-3 h-3 rounded-full bg-slate-700';
-        stateLedGreen.textContent = 'HIGH (Aktif)';
-        stateLedYellow.textContent = 'LOW (Mati)';
-        stateLedRed.textContent = 'LOW (Mati)';
-        kpiActiveLed.textContent = 'HIJAU (GPIO 25)';
-        kpiBuzzerFreq.textContent = 'Buzzer: 0 Hz';
-
+        dotLedGreen.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+        dotLedYellow.className = 'w-2.5 h-2.5 rounded-full bg-slate-700';
+        dotLedRed.className = 'w-2.5 h-2.5 rounded-full bg-slate-700';
+        kpiActiveLed.textContent = 'LED HIJAU';
+        kpiBuzzerFreq.textContent = '0 Hz';
         kpiStatusLabel.textContent = 'AMAN';
         kpiStatusLabel.style.color = 'var(--status-safe-fg)';
         kpiStatusLabel.style.background = 'var(--status-safe-bg)';
         kpiStatusLabel.style.borderColor = 'var(--status-safe-border)';
-        kpiStatusRange.textContent = '0.0 – 39.9 cm';
+        kpiStatusRange.textContent = '0.0–39.9 cm';
         visualWaterFill.style.backgroundColor = 'rgba(96, 165, 250, 0.22)';
         kpiWaterBar.style.backgroundColor = '#60A5FA';
       } else if (status === 1) {
-        dotLedGreen.className = 'w-3 h-3 rounded-full bg-slate-700';
-        dotLedYellow.className = 'w-3 h-3 rounded-full bg-amber-300 shadow-[0_0_8px_rgba(252,211,77,0.5)]';
-        dotLedRed.className = 'w-3 h-3 rounded-full bg-slate-700';
-        stateLedGreen.textContent = 'LOW (Mati)';
-        stateLedYellow.textContent = 'HIGH (Aktif)';
-        stateLedRed.textContent = 'LOW (Mati)';
-        kpiActiveLed.textContent = 'KUNING (GPIO 26)';
-        kpiBuzzerFreq.textContent = 'Buzzer: 1000 Hz';
-
+        dotLedGreen.className = 'w-2.5 h-2.5 rounded-full bg-slate-700';
+        dotLedYellow.className = 'w-2.5 h-2.5 rounded-full bg-amber-300';
+        dotLedRed.className = 'w-2.5 h-2.5 rounded-full bg-slate-700';
+        kpiActiveLed.textContent = 'LED KUNING';
+        kpiBuzzerFreq.textContent = '1000 Hz';
         kpiStatusLabel.textContent = 'WASPADA';
         kpiStatusLabel.style.color = 'var(--status-warn-fg)';
         kpiStatusLabel.style.background = 'var(--status-warn-bg)';
         kpiStatusLabel.style.borderColor = 'var(--status-warn-border)';
-        kpiStatusRange.textContent = '40.0 – 69.9 cm';
+        kpiStatusRange.textContent = '40.0–69.9 cm';
         visualWaterFill.style.backgroundColor = 'rgba(251, 191, 36, 0.22)';
         kpiWaterBar.style.backgroundColor = '#FBBF24';
       } else {
-        dotLedGreen.className = 'w-3 h-3 rounded-full bg-slate-700';
-        dotLedYellow.className = 'w-3 h-3 rounded-full bg-slate-700';
-        dotLedRed.className = 'w-3 h-3 rounded-full bg-red-400 shadow-[0_0_8px_rgba(248,113,113,0.5)]';
-        stateLedGreen.textContent = 'LOW (Mati)';
-        stateLedYellow.textContent = 'LOW (Mati)';
-        stateLedRed.textContent = 'HIGH (Aktif)';
-        kpiActiveLed.textContent = 'MERAH (GPIO 27)';
-        kpiBuzzerFreq.textContent = 'Buzzer: 2000 Hz';
-
+        dotLedGreen.className = 'w-2.5 h-2.5 rounded-full bg-slate-700';
+        dotLedYellow.className = 'w-2.5 h-2.5 rounded-full bg-slate-700';
+        dotLedRed.className = 'w-2.5 h-2.5 rounded-full bg-red-400';
+        kpiActiveLed.textContent = 'LED MERAH';
+        kpiBuzzerFreq.textContent = '2000 Hz';
         kpiStatusLabel.textContent = 'BAHAYA';
         kpiStatusLabel.style.color = 'var(--status-crit-fg)';
         kpiStatusLabel.style.background = 'var(--status-crit-bg)';
@@ -806,9 +897,8 @@
       }
     }
 
-    // --- SIKLUS BUZZER NON-BLOCKING ---
     function updateBuzzerLoop() {
-      if (!isPaused) {
+      if (!isPaused && !remoteBuzzerMuted) {
         const t = Date.now();
         let nyala = false;
         if (status === 1) nyala = (t % 2000) < 150;
@@ -816,14 +906,14 @@
 
         if (nyala && (!sedangBunyi || status !== statusBuzzerSebelumnya)) {
           const freq = status === 2 ? 2000 : 1000;
-          dotBuzzer.className = 'w-3 h-3 rounded-full bg-sky-400';
-          stateBuzzer.textContent = `tone (${freq} Hz)`;
+          dotBuzzer.className = 'w-2.5 h-2.5 rounded-full bg-sky-400';
+          stateBuzzer.textContent = `${freq} Hz`;
           startTone(freq);
           sedangBunyi = true;
           statusBuzzerSebelumnya = status;
         } else if (!nyala && sedangBunyi) {
-          dotBuzzer.className = 'w-3 h-3 rounded-full bg-slate-700';
-          stateBuzzer.textContent = 'noTone (0 Hz)';
+          dotBuzzer.className = 'w-2.5 h-2.5 rounded-full bg-slate-700';
+          stateBuzzer.textContent = '0 Hz';
           stopTone();
           sedangBunyi = false;
         }
@@ -831,7 +921,6 @@
       requestAnimationFrame(updateBuzzerLoop);
     }
 
-    // --- GRAFIK CANVAS DERET WAKTU ---
     function drawTelemetryChart() {
       const dpr = window.devicePixelRatio || 1;
       const rect = canvas.getBoundingClientRect();
@@ -843,22 +932,19 @@
 
       const w = rect.width;
       const h = rect.height;
-      const padLeft = 42;
-      const padRight = 16;
-      const padTop = 14;
-      const padBottom = 24;
+      const padLeft = 40;
+      const padRight = 14;
+      const padTop = 12;
+      const padBottom = 22;
       const plotW = w - padLeft - padRight;
       const plotH = h - padTop - padBottom;
 
       ctx.clearRect(0, 0, w, h);
-
-      // Grid horizontal & label sumbu Y (0..100 cm)
       ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
 
-      const ySteps = [0, 20, 40, 60, 70, 80, 100];
-      ySteps.forEach((val) => {
+      [0, 20, 40, 60, 70, 80, 100].forEach((val) => {
         const y = padTop + plotH - (val / 100.0) * plotH;
         ctx.beginPath();
         if (val === 40) {
@@ -883,7 +969,6 @@
 
       if (chartHistory.length < 2) return;
 
-      // Kurva Tinggi Air
       ctx.beginPath();
       chartHistory.forEach((pt, idx) => {
         const x = padLeft + (idx / (MAX_CHART_POINTS - 1)) * plotW;
@@ -895,7 +980,6 @@
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      // Area di bawah kurva
       const lastIdx = chartHistory.length - 1;
       const lastX = padLeft + (lastIdx / (MAX_CHART_POINTS - 1)) * plotW;
       ctx.lineTo(lastX, padTop + plotH);
@@ -907,7 +991,6 @@
       ctx.fillStyle = grad;
       ctx.fill();
 
-      // Label Sumbu X (Waktu)
       ctx.fillStyle = '#94A3B8';
       ctx.textAlign = 'left';
       ctx.fillText(chartHistory[0].label, padLeft, h - 8);
@@ -917,11 +1000,61 @@
 
     window.addEventListener('resize', drawTelemetryChart);
 
-    const dataSourceBadge = document.getElementById('dataSourceBadge');
-    const connDot = document.getElementById('connDot');
-    let lastWokwiSeq = -1;
+    function updateLocalAnalytics(tinggi, laju) {
+      if (chartHistory.length === 0) return;
+      const vals = chartHistory.map(p => p.tinggi);
+      const rates = chartHistory.map(p => p.laju);
+      const minV = Math.min(...vals);
+      const maxV = Math.max(...vals);
+      const avgV = vals.reduce((a, b) => a + b, 0) / vals.length;
+      const peakR = Math.max(...rates);
 
-    // --- LOOP PEMBACAAN UTAMA 1 HZ (TERHUBUNG KE WOKWI BRIDGE ATAU SIMULASI LOKAL) ---
+      statMinAvgMax.textContent = `${minV.toFixed(1)} / ${avgV.toFixed(1)} / ${maxV.toFixed(1)} cm`;
+      statPeakRate.textContent = `${peakR.toFixed(1)} cm/mnt`;
+
+      if (laju > 0.5 && tinggi < 40.0) {
+        statEtaWaspada.textContent = `${((40.0 - tinggi) / laju).toFixed(1)} menit`;
+        statEtaWaspada.className = 'font-mono text-sm font-semibold text-amber-300 mt-1';
+      } else {
+        statEtaWaspada.textContent = tinggi >= 40.0 ? 'Sudah Tercapai' : 'Stabil / Tidak Naik';
+        statEtaWaspada.className = 'font-mono text-sm font-semibold text-[#94A3B8] mt-1';
+      }
+
+      if (laju > 0.5 && tinggi < 70.0) {
+        statEtaBahaya.textContent = `${((70.0 - tinggi) / laju).toFixed(1)} menit`;
+        statEtaBahaya.className = 'font-mono text-sm font-semibold text-red-300 mt-1';
+      } else {
+        statEtaBahaya.textContent = tinggi >= 70.0 ? 'Sudah Tercapai' : 'Stabil / Tidak Naik';
+        statEtaBahaya.className = 'font-mono text-sm font-semibold text-[#94A3B8] mt-1';
+      }
+    }
+
+    let lastWokwiSeq = -1;
+    let lastBackendId = -1;
+
+    async function refreshBackendPanels() {
+      const base = getApiBaseUrl();
+      try {
+        const [aRes, alRes] = await Promise.all([
+          fetch(`${base}/api/v1/analytics/summary?minutes=60&bucket_minutes=5`, { cache: 'no-store' }),
+          fetch(`${base}/api/v1/alerts?limit=20`, { cache: 'no-store' }),
+        ]);
+        if (aRes.ok) {
+          const an = await aRes.json();
+          if (an.sample_count > 0) {
+            statMinAvgMax.textContent = `${an.min_tinggi_cm.toFixed(1)} / ${an.avg_tinggi_cm.toFixed(1)} / ${an.max_tinggi_cm.toFixed(1)} cm`;
+            statPeakRate.textContent = `${an.peak_laju_cm_menit.toFixed(1)} cm/mnt`;
+            statEtaWaspada.textContent = an.eta_waspada_menit !== null ? `${an.eta_waspada_menit} menit` : (an.current_tinggi_cm >= 40 ? 'Sudah Tercapai' : 'Stabil / Tidak Naik');
+            statEtaBahaya.textContent = an.eta_bahaya_menit !== null ? `${an.eta_bahaya_menit} menit` : (an.current_tinggi_cm >= 70 ? 'Sudah Tercapai' : 'Stabil / Tidak Naik');
+          }
+        }
+        if (alRes.ok) {
+          const alerts = await alRes.json();
+          renderAlertsList(alerts);
+        }
+      } catch (_) {}
+    }
+
     async function runTelemetryStep() {
       if (isPaused) return;
 
@@ -929,57 +1062,79 @@
       let tinggi = Math.max(0, TINGGI_SENSOR_CM - jarak);
       let laju = 0;
       let infoLaju = 'STABIL';
-      let fromWokwiLive = false;
+      let suhuC = currentSuhuC;
+      let humPct = currentHumPct;
+      let sourceMode = 'LOCAL';
 
-      // Coba ambil telemetri live dari Wokwi Bridge (http://127.0.0.1:8080/api/state)
+      // 1. Coba Backend REST API (:8000 atau origin)
       try {
-        const res = await fetch('http://127.0.0.1:8080/api/state', { cache: 'no-store' });
-        if (res.ok) {
-          const data = await res.json();
-          if (data.wokwi_connected && data.seq > 0) {
-            fromWokwiLive = true;
-            jarak = data.jarak;
-            tinggi = data.tinggi;
-            laju = data.laju;
-            infoLaju = data.info_laju || 'STABIL';
-            status = data.status;
-            rTinggi = data.r_tinggi || rTinggi;
-            terisi = data.terisi || 5;
-
-            currentSensorDistanceCm = jarak;
-            sliderJarak.value = jarak;
-            syncSliderLabels();
-
-            dataSourceBadge.textContent = 'WOKWI LIVE (PORT 4000)';
+        const bRes = await fetch(`${getApiBaseUrl()}/api/v1/telemetry/latest`, { cache: 'no-store' });
+        if (bRes.ok) {
+          const bData = await bRes.json();
+          if (bData && bData.id) {
+            sourceMode = 'BACKEND';
+            dataSourceBadge.textContent = `BACKEND API (${(bData.protocol || 'http').toUpperCase()})`;
             connDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+            if (bData.id === lastBackendId) return;
+            lastBackendId = bData.id;
 
-            if (data.seq === lastWokwiSeq) {
-              return; // Belum ada paket baru dari Wokwi
-            }
-            lastWokwiSeq = data.seq;
-          } else {
-            dataSourceBadge.textContent = 'BRIDGE AKTIF (MENUNGGU PLAY WOKWI)';
-            connDot.className = 'w-2 h-2 rounded-full bg-amber-400/80';
+            jarak = bData.jarak_cm;
+            tinggi = bData.tinggi_air_cm;
+            laju = bData.laju_cm_menit;
+            infoLaju = bData.info_laju || 'STABIL';
+            suhuC = bData.suhu_c ?? suhuC;
+            humPct = bData.kelembaban_pct ?? humPct;
+            status = bData.status_code;
+
+            rTinggi = rTinggi.slice(1).concat([tinggi]);
+            terisi = Math.min(JUMLAH_SAMPEL, terisi + 1);
+            await refreshBackendPanels();
           }
         }
-      } catch (_) {
-        dataSourceBadge.textContent = 'SIMULASI LOKAL (OFFLINE BRIDGE)';
-        connDot.className = 'w-2 h-2 rounded-full bg-slate-400';
+      } catch (_) {}
+
+      // 2. Jika Backend belum ada data / offline, coba Edge Gateway Bridge (:8080)
+      if (sourceMode === 'LOCAL') {
+        try {
+          const gRes = await fetch('http://127.0.0.1:8080/api/state', { cache: 'no-store' });
+          if (gRes.ok) {
+            const gData = await gRes.json();
+            headerBufferCount.textContent = String(gData.buffer_pending || 0);
+            if (gData.wokwi_connected && gData.seq > 0) {
+              sourceMode = 'GATEWAY';
+              dataSourceBadge.textContent = 'EDGE GATEWAY (WOKWI LIVE)';
+              connDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+              if (gData.seq === lastWokwiSeq) return;
+              lastWokwiSeq = gData.seq;
+
+              jarak = gData.jarak;
+              tinggi = gData.tinggi;
+              laju = gData.laju;
+              infoLaju = gData.info_laju || 'STABIL';
+              suhuC = gData.suhu_c ?? suhuC;
+              humPct = gData.kelembaban_pct ?? humPct;
+              status = gData.status;
+              rTinggi = gData.r_tinggi || rTinggi;
+              terisi = gData.terisi || 5;
+            }
+          }
+        } catch (_) {}
       }
 
-      if (!fromWokwiLive) {
+      // 3. Fallback ke Simulasi Lokal Dashboard
+      if (sourceMode === 'LOCAL') {
+        dataSourceBadge.textContent = 'SIMULASI LOKAL';
+        connDot.className = 'w-2 h-2 rounded-full bg-amber-400/80';
+
         if (isRapidRiseSim) {
-          currentSensorDistanceCm -= 0.6; // Air naik +0.6 cm/detik (+36 cm/menit)
+          currentSensorDistanceCm -= 0.6;
           if (currentSensorDistanceCm < 5) currentSensorDistanceCm = 85;
           sliderJarak.value = currentSensorDistanceCm;
-          syncSliderLabels();
         }
 
         jarak = currentSensorDistanceCm;
-        tinggi = TINGGI_SENSOR_CM - jarak;
-        if (tinggi < 0) tinggi = 0;
+        tinggi = Math.max(0, TINGGI_SENSOR_CM - jarak);
 
-        // Geser buffer riwayat 5 sampel
         for (let i = 0; i < JUMLAH_SAMPEL - 1; i++) {
           rTinggi[i] = rTinggi[i + 1];
           rWaktu[i]  = rWaktu[i + 1];
@@ -988,64 +1143,67 @@
         rWaktu[JUMLAH_SAMPEL - 1]  = Date.now();
         if (terisi < JUMLAH_SAMPEL) terisi++;
 
-        // Hitung laju kenaikan (cm/menit)
         if (terisi >= 2) {
           const awal = JUMLAH_SAMPEL - terisi;
           const dtMenit = (rWaktu[JUMLAH_SAMPEL - 1] - rWaktu[awal]) / 60000.0;
-          if (dtMenit > 0) {
-            laju = (rTinggi[JUMLAH_SAMPEL - 1] - rTinggi[awal]) / dtMenit;
-          }
+          if (dtMenit > 0) laju = (rTinggi[JUMLAH_SAMPEL - 1] - rTinggi[awal]) / dtMenit;
         }
 
-        // Tentukan status tegas berdasarkan rentang tinggi air
-        if (tinggi >= BATAS_BAHAYA_CM) {
-          status = 2;
-        } else if (tinggi >= BATAS_WASPADA_CM) {
-          status = 1;
-        } else {
-          status = 0;
-        }
-
+        status = tinggi >= BATAS_BAHAYA_CM ? 2 : (tinggi >= BATAS_WASPADA_CM ? 1 : 0);
         if (laju >= LAJU_CEPAT_CM_MENIT) infoLaju = 'NAIK CEPAT!';
         else if (laju > 0.5) infoLaju = 'NAIK';
         else if (laju < -0.5) infoLaju = 'SURUT';
+
+        if (status > 0 && status !== lastLocalAlertStatus) {
+          localAlerts.unshift({
+            id: localAlertId++,
+            severity: status === 2 ? 'CRITICAL' : 'WARNING',
+            message: `${status === 2 ? '[BAHAYA]' : '[WASPADA]'} Tinggi air ${tinggi.toFixed(1)} cm (laju ${laju.toFixed(1)} cm/mnt)`,
+            created_at: new Date().toISOString(),
+            acknowledged: false,
+            isLocal: true,
+          });
+          renderAlertsList(localAlerts);
+        }
+        lastLocalAlertStatus = status;
       }
 
-      const teksStatus = [
-        'AMAN    [0.0 - 39.9 cm]',
-        'WASPADA [40.0 - 69.9 cm]',
-        'BAHAYA  [>= 70.0 cm]'
-      ];
+      // Sinkronkan UI & visual
+      currentSensorDistanceCm = jarak;
+      sliderJarak.value = jarak;
+      syncSliderLabels();
 
-      // Perbarui Kartu Metrik
       kpiWaterHeight.textContent = tinggi.toFixed(1);
-      kpiWaterPercent.textContent = `${tinggi.toFixed(1)}% kapasitas`;
+      kpiWaterPercent.textContent = `${tinggi.toFixed(1)}%`;
       kpiWaterBar.style.width = `${Math.min(100, Math.max(0, tinggi))}%`;
-
       kpiSensorDistance.textContent = jarak.toFixed(1);
-      kpiPulseUs.textContent = `${Math.round(jarak * 58)} µs`;
-
+      kpiPulseUs.textContent = `${Math.round(jarak * 58)} us`;
       kpiRateOfRise.textContent = laju.toFixed(1);
       kpiRateBadge.textContent = infoLaju;
       headerSampleCount.textContent = `${terisi}/${JUMLAH_SAMPEL}`;
 
+      kpiSuhuC.textContent = Number(suhuC).toFixed(1);
+      kpiKelembaban.textContent = Number(humPct).toFixed(1);
+      kpiWeatherTag.textContent = suhuC >= 35.0 ? 'Suhu Tinggi' : 'Normal';
+
       updateHardwareIndicators();
 
-      // Perbarui tampilan buffer 5 sampel
       sampleBufferContainer.innerHTML = rTinggi.map((val, idx) => {
         const isLatest = idx === JUMLAH_SAMPEL - 1;
         const textCls = isLatest ? 'text-[#F8FAFC] border-slate-500' : 'text-[#94A3B8] border-[#334155]';
         return `<span class="px-2 py-1 rounded bg-[#0F172A] border ${textCls}">[${idx}] ${Number(val).toFixed(1)} cm</span>`;
       }).join('');
 
-      // Catat ke riwayat grafik
       const now = new Date();
       const timeStr = now.toTimeString().split(' ')[0];
       chartHistory.push({ label: timeStr, tinggi, laju });
       if (chartHistory.length > MAX_CHART_POINTS) chartHistory.shift();
       drawTelemetryChart();
 
-      // Catat baris log Serial Monitor
+      if (sourceMode !== 'BACKEND') {
+        updateLocalAnalytics(tinggi, laju);
+      }
+
       totalPackets++;
       const statusNames = ['AMAN', 'WASPADA', 'BAHAYA'];
       csvRecords.push({
@@ -1053,24 +1211,22 @@
         jarak: jarak.toFixed(1),
         tinggi: tinggi.toFixed(1),
         laju: laju.toFixed(1),
-        infoLaju,
-        status: statusNames[status]
+        suhu: Number(suhuC).toFixed(1),
+        hum: Number(humPct).toFixed(1),
+        status: statusNames[status],
       });
 
       const line = document.createElement('div');
       const statusColorClass = status === 2 ? 'text-red-300' : (status === 1 ? 'text-amber-300' : 'text-emerald-300');
-      line.innerHTML = `<span class="text-[#94A3B8]">[${timeStr}]</span> Jarak: <span class="text-[#F8FAFC]">${jarak.toFixed(1).padStart(5, ' ')} cm</span> | Tinggi Air: <span class="text-[#F8FAFC]">${tinggi.toFixed(1).padStart(5, ' ')} cm</span> | Laju: <span class="text-[#F8FAFC]">${laju.toFixed(1).padStart(6, ' ')} cm/mnt (${infoLaju})</span> | Status: <span class="${statusColorClass}">${teksStatus[status]}</span>`;
+      line.innerHTML = `<span class="text-[#94A3B8]">[${timeStr}]</span> Air: <span class="text-[#F8FAFC]">${tinggi.toFixed(1)} cm</span> | Laju: <span class="text-[#F8FAFC]">${laju.toFixed(1)} cm/m</span> | DHT22: <span class="text-[#F8FAFC]">${Number(suhuC).toFixed(1)}C / ${Number(humPct).toFixed(1)}%</span> | Status: <span class="${statusColorClass}">${statusNames[status]}</span>`;
       serialLogBox.appendChild(line);
       serialLogBox.scrollTop = serialLogBox.scrollHeight;
-      if (serialLogBox.childElementCount > 80) {
-        serialLogBox.removeChild(serialLogBox.firstElementChild);
-      }
+      if (serialLogBox.childElementCount > 80) serialLogBox.removeChild(serialLogBox.firstElementChild);
 
       logCounterText.textContent = `Total Paket: ${totalPackets} baris`;
       lastTimestampText.textContent = `Pembaruan Terakhir: ${timeStr}`;
     }
 
-    // Inisialisasi awal
     syncSliderLabels();
     runTelemetryStep();
     setInterval(runTelemetryStep, INTERVAL_BACA_MS);
@@ -1078,4 +1234,3 @@
   </script>
 </body>
 </html>
-

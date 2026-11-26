@@ -1,0 +1,15 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/backend_api",
+    "${workspaceFolder}/edge_gateway"
+  ],
+  "python.testing.pytestEnabled": true,
+  "python.testing.pytestArgs": [
+    "backend_api/tests"
+  ],
+  "C_Cpp.default.includePath": [
+    "${workspaceFolder}/firmware/include",
+    "${workspaceFolder}/firmware/.pio/libdeps/esp32doit-devkit-v1/**"
+  ]
+}

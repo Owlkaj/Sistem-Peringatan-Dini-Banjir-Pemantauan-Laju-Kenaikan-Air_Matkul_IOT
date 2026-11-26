@@ -1,0 +1,1496 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "API Pemantauan Hidrologi & Peringatan Dini Banjir \u2014 DAS Air Bengkulu",
+    "description": "Layanan RESTful API (OpenAPI 3.1) untuk pipeline ingestion telemetri banjir, analitik laju kenaikan muka air, manajemen peringatan dini, dan kebijakan retensi data.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Sistem"
+        ],
+        "summary": "Health Check",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Health Check Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": [
+          "Autentikasi"
+        ],
+        "summary": "Login",
+        "operationId": "login_api_v1_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "tags": [
+          "Autentikasi"
+        ],
+        "summary": "Me",
+        "operationId": "me_api_v1_auth_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserProfile"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/telemetry/ingest": {
+      "post": {
+        "tags": [
+          "Telemetri"
+        ],
+        "summary": "Ingest Telemetry",
+        "operationId": "ingest_telemetry_api_v1_telemetry_ingest_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Device-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Device-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelemetryIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelemetryOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/telemetry/latest": {
+      "get": {
+        "tags": [
+          "Telemetri"
+        ],
+        "summary": "Get Latest Telemetry",
+        "operationId": "get_latest_telemetry_api_v1_telemetry_latest_get",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Device Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/TelemetryOut"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Get Latest Telemetry Api V1 Telemetry Latest Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/telemetry/history": {
+      "get": {
+        "tags": [
+          "Telemetri"
+        ],
+        "summary": "Get Telemetry History",
+        "operationId": "get_telemetry_history_api_v1_telemetry_history_get",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Device Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2000,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "minutes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 43200,
+              "minimum": 1,
+              "default": 60,
+              "title": "Minutes"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TelemetryOut"
+                  },
+                  "title": "Response Get Telemetry History Api V1 Telemetry History Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/summary": {
+      "get": {
+        "tags": [
+          "Analitik"
+        ],
+        "summary": "Get Analytics Summary",
+        "operationId": "get_analytics_summary_api_v1_analytics_summary_get",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "esp32-unib-kel05-node01",
+              "title": "Device Id"
+            }
+          },
+          {
+            "name": "minutes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 43200,
+              "minimum": 1,
+              "default": 60,
+              "title": "Minutes"
+            }
+          },
+          {
+            "name": "bucket_minutes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1440,
+              "minimum": 1,
+              "default": 5,
+              "title": "Bucket Minutes"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsSummary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alerts": {
+      "get": {
+        "tags": [
+          "Peringatan"
+        ],
+        "summary": "List Alerts",
+        "operationId": "list_alerts_api_v1_alerts_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "unacknowledged_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Unacknowledged Only"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AlertOut"
+                  },
+                  "title": "Response List Alerts Api V1 Alerts Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alerts/{alert_id}/ack": {
+      "post": {
+        "tags": [
+          "Peringatan"
+        ],
+        "summary": "Ack Alert",
+        "operationId": "ack_alert_api_v1_alerts__alert_id__ack_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "alert_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Alert Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlertOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/devices/{device_id}/command": {
+      "post": {
+        "tags": [
+          "Kendali Perangkat"
+        ],
+        "summary": "Send Device Command",
+        "operationId": "send_device_command_api_v1_devices__device_id__command_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Device Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandAckOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/storage/retention": {
+      "get": {
+        "tags": [
+          "Penyimpanan & Retensi"
+        ],
+        "summary": "Get Retention Policy",
+        "operationId": "get_retention_policy_api_v1_storage_retention_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RetentionPolicyOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/storage/retention/apply": {
+      "post": {
+        "tags": [
+          "Penyimpanan & Retensi"
+        ],
+        "summary": "Apply Retention Policy",
+        "operationId": "apply_retention_policy_api_v1_storage_retention_apply_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "raw_days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 3650,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Raw Days"
+            }
+          },
+          {
+            "name": "agg_days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 3650,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Agg Days"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RetentionApplyOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stream": {
+      "get": {
+        "tags": [
+          "Telemetri"
+        ],
+        "summary": "Stream Telemetry",
+        "operationId": "stream_telemetry_api_v1_stream_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AggregatedBucket": {
+        "properties": {
+          "bucket_start": {
+            "type": "string",
+            "title": "Bucket Start"
+          },
+          "avg_tinggi_cm": {
+            "type": "number",
+            "title": "Avg Tinggi Cm"
+          },
+          "max_tinggi_cm": {
+            "type": "number",
+            "title": "Max Tinggi Cm"
+          },
+          "min_tinggi_cm": {
+            "type": "number",
+            "title": "Min Tinggi Cm"
+          },
+          "avg_laju_cm_menit": {
+            "type": "number",
+            "title": "Avg Laju Cm Menit"
+          },
+          "avg_suhu_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Suhu C"
+          },
+          "avg_kelembaban_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Kelembaban Pct"
+          },
+          "sample_count": {
+            "type": "integer",
+            "title": "Sample Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "bucket_start",
+          "avg_tinggi_cm",
+          "max_tinggi_cm",
+          "min_tinggi_cm",
+          "avg_laju_cm_menit",
+          "sample_count"
+        ],
+        "title": "AggregatedBucket"
+      },
+      "AlertOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "device_id": {
+            "type": "string",
+            "title": "Device Id"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "WARNING",
+              "CRITICAL",
+              "ANOMALY",
+              "WEATHER"
+            ],
+            "title": "Severity"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "tinggi_air_cm": {
+            "type": "number",
+            "title": "Tinggi Air Cm"
+          },
+          "laju_cm_menit": {
+            "type": "number",
+            "title": "Laju Cm Menit"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "acknowledged": {
+            "type": "boolean",
+            "title": "Acknowledged"
+          },
+          "acknowledged_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acknowledged By"
+          },
+          "acknowledged_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acknowledged At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "device_id",
+          "severity",
+          "category",
+          "message",
+          "tinggi_air_cm",
+          "laju_cm_menit",
+          "created_at",
+          "acknowledged"
+        ],
+        "title": "AlertOut"
+      },
+      "AnalyticsSummary": {
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "title": "Device Id"
+          },
+          "window_minutes": {
+            "type": "integer",
+            "title": "Window Minutes"
+          },
+          "sample_count": {
+            "type": "integer",
+            "title": "Sample Count"
+          },
+          "current_tinggi_cm": {
+            "type": "number",
+            "title": "Current Tinggi Cm"
+          },
+          "min_tinggi_cm": {
+            "type": "number",
+            "title": "Min Tinggi Cm"
+          },
+          "max_tinggi_cm": {
+            "type": "number",
+            "title": "Max Tinggi Cm"
+          },
+          "avg_tinggi_cm": {
+            "type": "number",
+            "title": "Avg Tinggi Cm"
+          },
+          "peak_laju_cm_menit": {
+            "type": "number",
+            "title": "Peak Laju Cm Menit"
+          },
+          "avg_suhu_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Suhu C"
+          },
+          "avg_kelembaban_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Kelembaban Pct"
+          },
+          "eta_waspada_menit": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eta Waspada Menit"
+          },
+          "eta_bahaya_menit": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eta Bahaya Menit"
+          },
+          "buckets": {
+            "items": {
+              "$ref": "#/components/schemas/AggregatedBucket"
+            },
+            "type": "array",
+            "title": "Buckets"
+          }
+        },
+        "type": "object",
+        "required": [
+          "device_id",
+          "window_minutes",
+          "sample_count",
+          "current_tinggi_cm",
+          "min_tinggi_cm",
+          "max_tinggi_cm",
+          "avg_tinggi_cm",
+          "peak_laju_cm_menit",
+          "buckets"
+        ],
+        "title": "AnalyticsSummary"
+      },
+      "CommandAckOut": {
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "title": "Device Id"
+          },
+          "cmd": {
+            "type": "string",
+            "title": "Cmd"
+          },
+          "value": {
+            "title": "Value"
+          },
+          "dispatched_via": {
+            "type": "string",
+            "title": "Dispatched Via"
+          },
+          "topic": {
+            "type": "string",
+            "title": "Topic"
+          },
+          "sent_at": {
+            "type": "string",
+            "title": "Sent At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "device_id",
+          "cmd",
+          "value",
+          "dispatched_via",
+          "topic",
+          "sent_at"
+        ],
+        "title": "CommandAckOut"
+      },
+      "CommandIn": {
+        "properties": {
+          "cmd": {
+            "type": "string",
+            "enum": [
+              "mute_buzzer",
+              "set_interval",
+              "reset_alarm"
+            ],
+            "title": "Cmd"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Value",
+            "default": true,
+            "examples": [
+              true
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "cmd"
+        ],
+        "title": "CommandIn"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "LoginRequest": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "title": "Username",
+            "examples": [
+              "admin"
+            ]
+          },
+          "password": {
+            "type": "string",
+            "title": "Password",
+            "examples": [
+              "admin123"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "LoginRequest"
+      },
+      "RetentionApplyOut": {
+        "properties": {
+          "aggregated_buckets": {
+            "type": "integer",
+            "title": "Aggregated Buckets"
+          },
+          "purged_raw_rows": {
+            "type": "integer",
+            "title": "Purged Raw Rows"
+          },
+          "purged_agg_rows": {
+            "type": "integer",
+            "title": "Purged Agg Rows"
+          },
+          "applied_at": {
+            "type": "string",
+            "title": "Applied At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "aggregated_buckets",
+          "purged_raw_rows",
+          "purged_agg_rows",
+          "applied_at"
+        ],
+        "title": "RetentionApplyOut"
+      },
+      "RetentionPolicyOut": {
+        "properties": {
+          "raw_retention_days": {
+            "type": "integer",
+            "title": "Raw Retention Days"
+          },
+          "hourly_aggregate_retention_days": {
+            "type": "integer",
+            "title": "Hourly Aggregate Retention Days"
+          },
+          "storage_backend": {
+            "type": "string",
+            "title": "Storage Backend"
+          },
+          "influxdb_connected": {
+            "type": "boolean",
+            "title": "Influxdb Connected"
+          },
+          "total_telemetry_rows": {
+            "type": "integer",
+            "title": "Total Telemetry Rows"
+          },
+          "total_hourly_buckets": {
+            "type": "integer",
+            "title": "Total Hourly Buckets"
+          },
+          "total_alerts": {
+            "type": "integer",
+            "title": "Total Alerts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "raw_retention_days",
+          "hourly_aggregate_retention_days",
+          "storage_backend",
+          "influxdb_connected",
+          "total_telemetry_rows",
+          "total_hourly_buckets",
+          "total_alerts"
+        ],
+        "title": "RetentionPolicyOut"
+      },
+      "TelemetryIn": {
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "title": "Device Id",
+            "default": "esp32-unib-kel05-node01",
+            "examples": [
+              "esp32-unib-kel05-node01"
+            ]
+          },
+          "location": {
+            "type": "string",
+            "title": "Location",
+            "default": "das-air-bengkulu-pos01",
+            "examples": [
+              "das-air-bengkulu-pos01"
+            ]
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Seq",
+            "default": 0,
+            "examples": [
+              42
+            ]
+          },
+          "uptime_ms": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Uptime Ms",
+            "default": 0,
+            "examples": [
+              42000
+            ]
+          },
+          "jarak_cm": {
+            "type": "number",
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Jarak Cm",
+            "examples": [
+              48.0
+            ]
+          },
+          "tinggi_air_cm": {
+            "type": "number",
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Tinggi Air Cm",
+            "examples": [
+              52.0
+            ]
+          },
+          "laju_cm_menit": {
+            "type": "number",
+            "title": "Laju Cm Menit",
+            "default": 0.0,
+            "examples": [
+              12.5
+            ]
+          },
+          "info_laju": {
+            "type": "string",
+            "title": "Info Laju",
+            "default": "STABIL",
+            "examples": [
+              "NAIK"
+            ]
+          },
+          "suhu_c": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 80.0,
+                "minimum": -20.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suhu C",
+            "examples": [
+              29.4
+            ]
+          },
+          "kelembaban_pct": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kelembaban Pct",
+            "examples": [
+              81.2
+            ]
+          },
+          "status_code": {
+            "type": "integer",
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "title": "Status Code",
+            "examples": [
+              1
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "AMAN",
+              "WASPADA",
+              "BAHAYA"
+            ],
+            "title": "Status",
+            "examples": [
+              "WASPADA"
+            ]
+          },
+          "buzzer_muted": {
+            "type": "boolean",
+            "title": "Buzzer Muted",
+            "default": false
+          },
+          "protocol": {
+            "type": "string",
+            "title": "Protocol",
+            "default": "http",
+            "examples": [
+              "mqtt"
+            ]
+          },
+          "timestamp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timestamp",
+            "description": "ISO-8601 UTC timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "jarak_cm",
+          "tinggi_air_cm",
+          "status_code",
+          "status"
+        ],
+        "title": "TelemetryIn"
+      },
+      "TelemetryOut": {
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "title": "Device Id",
+            "default": "esp32-unib-kel05-node01",
+            "examples": [
+              "esp32-unib-kel05-node01"
+            ]
+          },
+          "location": {
+            "type": "string",
+            "title": "Location",
+            "default": "das-air-bengkulu-pos01",
+            "examples": [
+              "das-air-bengkulu-pos01"
+            ]
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Seq",
+            "default": 0,
+            "examples": [
+              42
+            ]
+          },
+          "uptime_ms": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Uptime Ms",
+            "default": 0,
+            "examples": [
+              42000
+            ]
+          },
+          "jarak_cm": {
+            "type": "number",
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Jarak Cm",
+            "examples": [
+              48.0
+            ]
+          },
+          "tinggi_air_cm": {
+            "type": "number",
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Tinggi Air Cm",
+            "examples": [
+              52.0
+            ]
+          },
+          "laju_cm_menit": {
+            "type": "number",
+            "title": "Laju Cm Menit",
+            "default": 0.0,
+            "examples": [
+              12.5
+            ]
+          },
+          "info_laju": {
+            "type": "string",
+            "title": "Info Laju",
+            "default": "STABIL",
+            "examples": [
+              "NAIK"
+            ]
+          },
+          "suhu_c": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 80.0,
+                "minimum": -20.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suhu C",
+            "examples": [
+              29.4
+            ]
+          },
+          "kelembaban_pct": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kelembaban Pct",
+            "examples": [
+              81.2
+            ]
+          },
+          "status_code": {
+            "type": "integer",
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "title": "Status Code",
+            "examples": [
+              1
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "AMAN",
+              "WASPADA",
+              "BAHAYA"
+            ],
+            "title": "Status",
+            "examples": [
+              "WASPADA"
+            ]
+          },
+          "buzzer_muted": {
+            "type": "boolean",
+            "title": "Buzzer Muted",
+            "default": false
+          },
+          "protocol": {
+            "type": "string",
+            "title": "Protocol",
+            "default": "http",
+            "examples": [
+              "mqtt"
+            ]
+          },
+          "timestamp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timestamp",
+            "description": "ISO-8601 UTC timestamp"
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "received_at": {
+            "type": "string",
+            "title": "Received At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "jarak_cm",
+          "tinggi_air_cm",
+          "status_code",
+          "status",
+          "id",
+          "received_at"
+        ],
+        "title": "TelemetryOut"
+      },
+      "TokenResponse": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token"
+          },
+          "token_type": {
+            "type": "string",
+            "title": "Token Type",
+            "default": "bearer"
+          },
+          "expires_in_minutes": {
+            "type": "integer",
+            "title": "Expires In Minutes"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token",
+          "expires_in_minutes",
+          "role",
+          "username"
+        ],
+        "title": "TokenResponse"
+      },
+      "UserProfile": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "full_name": {
+            "type": "string",
+            "title": "Full Name"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "full_name",
+          "role"
+        ],
+        "title": "UserProfile"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

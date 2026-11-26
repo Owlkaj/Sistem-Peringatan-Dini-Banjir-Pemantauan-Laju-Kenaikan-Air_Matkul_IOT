@@ -67,6 +67,13 @@
       "top": 119.15,
       "left": -86.4,
       "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -115,
+      "left": 270,
+      "attrs": { "temperature": "28.5", "humidity": "78.0" }
     }
   ],
   "connections": [
@@ -89,7 +96,10 @@
     [ "bz1:1", "esp:GND.1", "green", [ "v0" ] ],
     [ "r2:2", "esp:18", "green", [ "v0" ] ],
     [ "esp:18", "r1:1", "green", [ "h0" ] ],
-    [ "r1:2", "esp:GND.2", "green", [ "v0" ] ]
+    [ "r1:2", "esp:GND.2", "green", [ "v0" ] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "dht1:SDA", "esp:4", "blue", [ "v0" ] ]
   ],
   "dependencies": {}
 }
