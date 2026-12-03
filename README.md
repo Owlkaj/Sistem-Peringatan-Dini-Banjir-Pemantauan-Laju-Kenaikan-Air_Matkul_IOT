@@ -13,9 +13,9 @@ Sistem ini memantau tinggi muka air secara *real-time*, menghitung **laju kenaik
 
 | No | Peran Rekayasa | Nama Anggota | NPM |
 | :-: | :--- | :--- | :--- |
-| 1 | **Back-End & Data Engineer** | Aika Kautsar Utsmut | `G1A024066` |
+| 1 | **Back-End & Data Engineer** | Hatta Boehtiawan Saputra | `G1A024052` |
 | 2 | **Dashboard / Front-End Engineer & PM** | Fadilla Rizky Ramadani | `G1A024012` |
-| 3 | **Device & Firmware Engineer** | Hatta Boehtiawan Saputra | `G1A024052` |
+| 3 | **Device & Firmware Engineer** | Aika Kausar Utsmut | `G1A024066` |
 | 4 | **Security & DevOps Engineer** | Ayuni Salsyabilla Putri | `G1A024096` |
 
 ---
