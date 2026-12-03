@@ -8,32 +8,30 @@
 // ---- Pin Perangkat Keras ----
 #define TRIG_PIN    5
 #define ECHO_PIN    18
-#define DHT_PIN     4
-#define DHT_TYPE    DHT22
 #define LED_HIJAU   25
 #define LED_KUNING  26
 #define LED_MERAH   27
 #define BUZZER_PIN  33
 
-// ---- Ambang Batas Hidrologi & Lingkungan ----
-// 1. AMAN    (LED Hijau)  : Tinggi Air  0.0 - 39.9 cm  (Jarak Sensor > 60.0 cm)
-// 2. WASPADA (LED Kuning) : Tinggi Air 40.0 - 69.9 cm  (Jarak Sensor 30.1 - 60.0 cm)
-// 3. BAHAYA  (LED Merah)  : Tinggi Air 70.0 - 100.0 cm (Jarak Sensor <= 30.0 cm)
-static const float TINGGI_SENSOR_CM     = 100.0f;
-static const float BATAS_WASPADA_CM     = 40.0f;
-static const float BATAS_BAHAYA_CM      = 70.0f;
+// ---- Ambang Batas Hidrologi & Lingkungan (Skala Uji Wadah/Gelas 20 cm) ----
+// 1. AMAN    (LED Hijau)  : Tinggi Air  0.0 -  7.9 cm (Jarak Sensor > 12.0 cm)
+// 2. WASPADA (LED Kuning) : Tinggi Air  8.0 - 13.9 cm (Jarak Sensor  6.1 - 12.0 cm)
+// 3. BAHAYA  (LED Merah)  : Tinggi Air 14.0 - 20.0 cm (Jarak Sensor <= 6.0 cm)
+static const float TINGGI_SENSOR_CM     = 20.0f;
+static const float BATAS_WASPADA_CM     = 8.0f;
+static const float BATAS_BAHAYA_CM      = 14.0f;
 static const float LAJU_CEPAT_CM_MENIT  = 30.0f;
-static const float BATAS_SUHU_TINGGI_C  = 35.0f;
 
 // ---- Parameter Timing & Buffer Non-Blocking ----
 static const unsigned long INTERVAL_BACA_MS        = 1000UL;
-static const unsigned long INTERVAL_DHT_MS         = 2000UL;
 static const int JUMLAH_SAMPEL                     = 5;
 static const unsigned long MQTT_RECONNECT_BASE_MS  = 3000UL;
 static const unsigned long MQTT_RECONNECT_MAX_MS   = 30000UL;
 
 // ---- Konfigurasi Jaringan (Wi-Fi, MQTT, HTTP REST Fallback) ----
-#define ENABLE_WIFI_NETWORK  1
+// 0 = Mode USB Serial lokal (matikan scan Wi-Fi Wokwi saat uji papan fisik)
+// 1 = Aktifkan Wi-Fi + MQTT + HTTP Fallback (untuk Wokwi atau Wi-Fi asli)
+#define ENABLE_WIFI_NETWORK  0
 #define WIFI_SSID            "Wokwi-GUEST"
 #define WIFI_PASS            ""
 

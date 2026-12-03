@@ -14,3 +14,6 @@ docker/certs/*.crt
 docker/certs/*.csr
 docker/certs/*.srl
 docker/mosquitto/config/passwd
+
+# Sistem generator & hasil cetak laporan/proposal (lokal saja, tidak dipush)
+laporan_generator/

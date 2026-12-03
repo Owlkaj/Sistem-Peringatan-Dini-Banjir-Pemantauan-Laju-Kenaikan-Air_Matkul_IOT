@@ -50,7 +50,7 @@ class AlertEngine:
             if self._should_fire(item.device_id, "LEVEL_BAHAYA"):
                 msg = (
                     f"[BAHAYA BANJIR] {item.device_id} ({item.location}): "
-                    f"Tinggi air {item.tinggi_air_cm:.1f} cm (>= 70.0 cm), laju {item.laju_cm_menit:.1f} cm/mnt."
+                    f"Tinggi air {item.tinggi_air_cm:.1f} cm (>= 14.0 cm), laju {item.laju_cm_menit:.1f} cm/mnt."
                 )
                 alert = self.repo.insert_alert(
                     item.device_id, "CRITICAL", "LEVEL_BAHAYA", msg, item.tinggi_air_cm, item.laju_cm_menit
@@ -62,7 +62,7 @@ class AlertEngine:
             if self._should_fire(item.device_id, "LEVEL_WASPADA"):
                 msg = (
                     f"[WASPADA] {item.device_id} ({item.location}): "
-                    f"Tinggi air {item.tinggi_air_cm:.1f} cm (40.0 - 69.9 cm), laju {item.laju_cm_menit:.1f} cm/mnt."
+                    f"Tinggi air {item.tinggi_air_cm:.1f} cm (8.0 - 13.9 cm), laju {item.laju_cm_menit:.1f} cm/mnt."
                 )
                 alert = self.repo.insert_alert(
                     item.device_id, "WARNING", "LEVEL_WASPADA", msg, item.tinggi_air_cm, item.laju_cm_menit

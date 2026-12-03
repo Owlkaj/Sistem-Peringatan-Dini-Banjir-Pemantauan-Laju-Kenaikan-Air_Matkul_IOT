@@ -3,14 +3,12 @@
 #include <HTTPClient.h>
 #include <PubSubClient.h>
 #include <ArduinoJson.h>
-#include <DHT.h>
 #include "config.h"
 
-// Sistem Peringatan Dini Banjir + Pemantau Laju Kenaikan Air (Multi-Sensor Non-Blocking)
-// Perangkat: ESP32 + HC-SR04 + DHT22 + 3 LED (Hijau, Kuning, Merah) + Buzzer
+// Sistem Peringatan Dini Banjir + Pemantau Laju Kenaikan Air (Non-Blocking)
+// Perangkat: ESP32 + HC-SR04 / HY-SRF05 + 3 LED (Hijau, Kuning, Merah) + Buzzer
 // Protokol : MQTT (Pub/Sub + LWT + Remote Command) & HTTP REST Fallback + Serial JSON
 
-DHT dht(DHT_PIN, DHT_TYPE);
 WiFiClient wifiClient;
 PubSubClient mqttClient(wifiClient);
 
@@ -22,15 +20,12 @@ int terisi = 0;
 // Penjadwalan non-blocking berbasis millis()
 unsigned long intervalBacaMs     = INTERVAL_BACA_MS;
 unsigned long waktuBacaTerakhir  = 0;
-unsigned long waktuDhtTerakhir   = 0;
 unsigned long waktuMqttCobaLagi  = 0;
 unsigned long mqttBackoffMs      = MQTT_RECONNECT_BASE_MS;
 
 // State sensor & aktuator
 unsigned long seqPaket = 0;
 int status             = 0;     // 0 = AMAN, 1 = WASPADA, 2 = BAHAYA
-float suhuC            = 28.5f; // Nilai awal aman sebelum pembacaan DHT22 pertama selesai
-float kelembabanPct    = 78.0f;
 bool buzzerMuted       = false;
 
 float bacaJarakCm() {
@@ -39,7 +34,7 @@ float bacaJarakCm() {
   digitalWrite(TRIG_PIN, HIGH);
   delayMicroseconds(10);
   digitalWrite(TRIG_PIN, LOW);
-  long durasi = pulseIn(ECHO_PIN, HIGH, 30000);
+  long durasi = pulseIn(ECHO_PIN, HIGH, 45000);
   if (durasi == 0) return -1.0f;
   return durasi / 58.0f;
 }
@@ -159,19 +154,6 @@ bool kirimHttpFallback(const String& jsonPayload) {
 #endif
 }
 
-void bacaDhtNonBlocking() {
-  unsigned long sekarang = millis();
-  if (sekarang - waktuDhtTerakhir < INTERVAL_DHT_MS) return;
-  waktuDhtTerakhir = sekarang;
-
-  float t = dht.readTemperature();
-  float h = dht.readHumidity();
-  if (!isnan(t) && !isnan(h)) {
-    suhuC = t;
-    kelembabanPct = h;
-  }
-}
-
 void setup() {
   Serial.begin(115200);
   pinMode(TRIG_PIN, OUTPUT);
@@ -181,7 +163,17 @@ void setup() {
   pinMode(LED_MERAH, OUTPUT);
   pinMode(BUZZER_PIN, OUTPUT);
 
-  dht.begin();
+  // Uji mandiri singkat aktuator saat boot: 3 LED bergantian + 1x bip buzzer
+  int testLeds[] = {LED_HIJAU, LED_KUNING, LED_MERAH};
+  for (int i = 0; i < 3; i++) {
+    digitalWrite(testLeds[i], HIGH);
+    delay(180);
+    digitalWrite(testLeds[i], LOW);
+  }
+  tone(BUZZER_PIN, 1500);
+  delay(120);
+  noTone(BUZZER_PIN);
+
   updateLED();
 
 #if ENABLE_WIFI_NETWORK
@@ -193,17 +185,16 @@ void setup() {
 #endif
 
   Serial.println("================================================================");
-  Serial.println("  SISTEM PERINGATAN DINI BANJIR - MULTI-SENSOR (HC-SR04 + DHT22)");
+  Serial.println("  SISTEM PERINGATAN DINI BANJIR - SKALA UJI WADAH 20 CM");
   Serial.println("================================================================");
-  Serial.println("  [AMAN]    LED Hijau  : Tinggi  0.0 - 39.9 cm (Jarak > 60.0 cm)");
-  Serial.println("  [WASPADA] LED Kuning : Tinggi 40.0 - 69.9 cm (Jarak 30.1 - 60.0 cm)");
-  Serial.println("  [BAHAYA]  LED Merah  : Tinggi >= 70.0 cm     (Jarak <= 30.0 cm)");
+  Serial.println("  [AMAN]    LED Hijau  : Tinggi  0.0 -  7.9 cm (Jarak > 12.0 cm)");
+  Serial.println("  [WASPADA] LED Kuning : Tinggi  8.0 - 13.9 cm (Jarak 6.1 - 12.0 cm)");
+  Serial.println("  [BAHAYA]  LED Merah  : Tinggi >= 14.0 cm     (Jarak <= 6.0 cm)");
   Serial.println("================================================================");
 }
 
 void loop() {
   kelolaKoneksiJaringanNonBlocking();
-  bacaDhtNonBlocking();
 
   if (millis() - waktuBacaTerakhir >= intervalBacaMs) {
     waktuBacaTerakhir = millis();
@@ -257,8 +248,6 @@ void loop() {
       doc["tinggi_air_cm"]  = roundf(tinggi * 10.0f) / 10.0f;
       doc["laju_cm_menit"]  = roundf(laju * 10.0f) / 10.0f;
       doc["info_laju"]      = infoLaju;
-      doc["suhu_c"]         = roundf(suhuC * 10.0f) / 10.0f;
-      doc["kelembaban_pct"] = roundf(kelembabanPct * 10.0f) / 10.0f;
       doc["status_code"]    = status;
       doc["status"]         = teksStatus[status];
       doc["buzzer_muted"]   = buzzerMuted;
@@ -284,7 +273,12 @@ void loop() {
       // Selalu cetak JSON ke Serial agar Wokwi Serial Monitor & Edge Gateway membaca paket
       Serial.println(payload);
     } else {
-      Serial.println("{\"error\":\"sensor_timeout\",\"detail\":\"HC-SR04 tidak membaca pantulan\"}");
+      JsonDocument errDoc;
+      errDoc["error"]  = "sensor_timeout";
+      errDoc["detail"] = "Sensor ultrasonik tidak membaca pantulan";
+      String errPayload;
+      serializeJson(errDoc, errPayload);
+      Serial.println(errPayload);
     }
   }
 

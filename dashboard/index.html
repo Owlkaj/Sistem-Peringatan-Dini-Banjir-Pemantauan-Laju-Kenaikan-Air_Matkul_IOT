@@ -117,7 +117,7 @@
             </span>
           </div>
           <p class="text-xs text-[#94A3B8] mt-0.5">
-            Node: <span class="font-mono text-[#F8FAFC]">esp32-unib-kel05-node01</span> · Multi-Sensor: <span class="font-mono text-[#F8FAFC]">HC-SR04 + DHT22</span>
+            Node: <span class="font-mono text-[#F8FAFC]">esp32-unib-kel05-node01</span> · Sensor: <span class="font-mono text-[#F8FAFC]">HC-SR04 Ultrasonik</span>
           </p>
         </div>
       </div>
@@ -163,8 +163,8 @@
   <!-- Main Workspace Container -->
   <main class="max-w-[1440px] mx-auto px-6 py-6 space-y-6">
 
-    <!-- ROW 1: 5 Primary Multi-Sensor KPI Metric Cards -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+    <!-- ROW 1: 4 Primary HC-SR04 KPI Metric Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
       <!-- KPI 1: Tinggi Muka Air -->
       <div class="panel-card p-4 flex flex-col justify-between">
@@ -185,8 +185,8 @@
           </div>
           <div class="flex justify-between text-xs text-[#94A3B8] font-mono">
             <span>0 cm</span>
-            <span>Waspada 40</span>
-            <span>Bahaya 70</span>
+            <span>Waspada 8</span>
+            <span>Bahaya 14</span>
           </div>
         </div>
       </div>
@@ -200,13 +200,13 @@
           </svg>
         </div>
         <div class="my-3 flex items-baseline gap-2">
-          <span id="kpiSensorDistance" class="text-3xl font-semibold font-mono tracking-tight text-[#F8FAFC]">80.0</span>
+          <span id="kpiSensorDistance" class="text-3xl font-semibold font-mono tracking-tight text-[#F8FAFC]">16.0</span>
           <span class="text-sm font-mono text-[#94A3B8]">cm</span>
-          <span id="kpiPulseUs" class="ml-auto text-xs font-mono text-[#94A3B8]">4640 us</span>
+          <span id="kpiPulseUs" class="ml-auto text-xs font-mono text-[#94A3B8]">928 us</span>
         </div>
         <div class="flex items-center justify-between text-xs text-[#94A3B8] pt-2 border-t divider-slate">
           <span>Pin: <code class="font-mono text-[#F8FAFC]">5 / 18</code></span>
-          <span class="font-mono">Tiang: 100 cm</span>
+          <span class="font-mono">Wadah: 20 cm</span>
         </div>
       </div>
 
@@ -232,32 +232,7 @@
         </div>
       </div>
 
-      <!-- KPI 4: Kondisi Lingkungan DHT22 -->
-      <div class="panel-card p-4 flex flex-col justify-between">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-medium uppercase tracking-wider text-[#94A3B8]">Cuaca Pos (DHT22)</span>
-          <svg class="w-4 h-4 text-[#94A3B8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-            <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
-          </svg>
-        </div>
-        <div class="my-3 flex items-baseline gap-3">
-          <div>
-            <span id="kpiSuhuC" class="text-2xl font-semibold font-mono text-[#F8FAFC]">28.5</span>
-            <span class="text-xs font-mono text-[#94A3B8]">C</span>
-          </div>
-          <span class="text-[#334155]">/</span>
-          <div>
-            <span id="kpiKelembaban" class="text-2xl font-semibold font-mono text-[#F8FAFC]">78.0</span>
-            <span class="text-xs font-mono text-[#94A3B8]">%</span>
-          </div>
-        </div>
-        <div class="flex items-center justify-between text-xs text-[#94A3B8] pt-2 border-t divider-slate">
-          <span>Pin: <code class="font-mono text-[#F8FAFC]">GPIO 4</code></span>
-          <span id="kpiWeatherTag" class="font-mono text-[#94A3B8]">Normal</span>
-        </div>
-      </div>
-
-      <!-- KPI 5: Status Peringatan Sistem -->
+      <!-- KPI 4: Status Peringatan Sistem -->
       <div class="panel-card p-4 flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-xs font-medium uppercase tracking-wider text-[#94A3B8]">Status Peringatan</span>
@@ -271,7 +246,7 @@
           </span>
           <div class="text-right">
             <div class="text-xs text-[#94A3B8]">Rentang</div>
-            <div id="kpiStatusRange" class="text-xs font-mono text-[#F8FAFC] mt-0.5">0.0–39.9 cm</div>
+            <div id="kpiStatusRange" class="text-xs font-mono text-[#F8FAFC] mt-0.5">0.0–7.9 cm</div>
           </div>
         </div>
         <div class="flex items-center justify-between text-xs text-[#94A3B8] pt-2 border-t divider-slate">
@@ -293,7 +268,7 @@
               Hidrograf Tinggi Muka Air &amp; Analitik Ringkas
             </h2>
             <p class="text-xs text-[#94A3B8] mt-0.5">
-              Deret waktu 60 sampel terakhir dengan garis ambang Waspada (40.0 cm) dan Bahaya (70.0 cm)
+              Deret waktu 60 sampel terakhir dengan garis ambang Waspada (8.0 cm) dan Bahaya (14.0 cm)
             </p>
           </div>
           <div class="flex items-center gap-4 text-xs">
@@ -303,11 +278,11 @@
             </div>
             <div class="flex items-center gap-1.5">
               <span class="w-3 h-0.5 border-t border-dashed border-amber-400/70 inline-block"></span>
-              <span class="text-[#94A3B8]">Waspada (40 cm)</span>
+              <span class="text-[#94A3B8]">Waspada (8 cm)</span>
             </div>
             <div class="flex items-center gap-1.5">
               <span class="w-3 h-0.5 border-t border-dashed border-red-400/70 inline-block"></span>
-              <span class="text-[#94A3B8]">Bahaya (70 cm)</span>
+              <span class="text-[#94A3B8]">Bahaya (14 cm)</span>
             </div>
           </div>
         </div>
@@ -316,18 +291,18 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
           <div class="panel-inset p-3">
             <div class="text-[#94A3B8]">Min / Rata-rata / Maks</div>
-            <div id="statMinAvgMax" class="font-mono text-sm font-semibold text-[#F8FAFC] mt-1">20.0 / 20.0 / 20.0 cm</div>
+            <div id="statMinAvgMax" class="font-mono text-sm font-semibold text-[#F8FAFC] mt-1">4.0 / 4.0 / 4.0 cm</div>
           </div>
           <div class="panel-inset p-3">
             <div class="text-[#94A3B8]">Puncak Laju Kenaikan</div>
             <div id="statPeakRate" class="font-mono text-sm font-semibold text-[#F8FAFC] mt-1">0.0 cm/mnt</div>
           </div>
           <div class="panel-inset p-3">
-            <div class="text-[#94A3B8]">Estimasi ke Waspada (40 cm)</div>
+            <div class="text-[#94A3B8]">Estimasi ke Waspada (8 cm)</div>
             <div id="statEtaWaspada" class="font-mono text-sm font-semibold text-[#94A3B8] mt-1">Stabil / Tidak Naik</div>
           </div>
           <div class="panel-inset p-3">
-            <div class="text-[#94A3B8]">Estimasi ke Bahaya (70 cm)</div>
+            <div class="text-[#94A3B8]">Estimasi ke Bahaya (14 cm)</div>
             <div id="statEtaBahaya" class="font-mono text-sm font-semibold text-[#94A3B8] mt-1">Stabil / Tidak Naik</div>
           </div>
         </div>
@@ -354,7 +329,7 @@
               Penampang Pos Pantau &amp; Simulator
             </h2>
             <p class="text-xs text-[#94A3B8] mt-0.5">
-              Tinggi sensor 100.0 cm &amp; penguji multi-sensor
+              Tinggi sensor 20.0 cm (skala uji wadah) &amp; penguji HC-SR04
             </p>
           </div>
           <span class="text-xs font-mono text-[#94A3B8]">NODE-01</span>
@@ -363,20 +338,20 @@
         <!-- Tank Gauge -->
         <div class="panel-inset p-3.5 flex flex-col items-center">
           <div class="w-full flex items-center justify-between text-xs text-[#94A3B8] mb-2 font-mono">
-            <span>POSISI SENSOR: 100.0 cm</span>
-            <span id="tankDistanceLabel" class="text-[#F8FAFC]">Jarak: 80.0 cm</span>
+            <span>POSISI SENSOR: 20.0 cm</span>
+            <span id="tankDistanceLabel" class="text-[#F8FAFC]">Jarak: 16.0 cm</span>
           </div>
 
           <div class="w-full h-36 border border-[#334155] bg-[#0F172A] relative overflow-hidden flex flex-col justify-end rounded">
             <div class="absolute w-full border-t border-dashed border-red-400/50 z-10 flex justify-between px-2" style="bottom: 70%;">
-              <span class="text-xs font-mono text-red-300/80 bg-[#0F172A]/80 px-1 -mt-3">BAHAYA (70 cm)</span>
+              <span class="text-xs font-mono text-red-300/80 bg-[#0F172A]/80 px-1 -mt-3">BAHAYA (14 cm)</span>
             </div>
             <div class="absolute w-full border-t border-dashed border-amber-400/50 z-10 flex justify-between px-2" style="bottom: 40%;">
-              <span class="text-xs font-mono text-amber-300/80 bg-[#0F172A]/80 px-1 -mt-3">WASPADA (40 cm)</span>
+              <span class="text-xs font-mono text-amber-300/80 bg-[#0F172A]/80 px-1 -mt-3">WASPADA (8 cm)</span>
             </div>
             <div id="visualWaterFill" class="water-fill-transition w-full relative z-0 flex items-center justify-center border-t border-[#60A5FA]/50" style="height: 20%; background-color: rgba(96, 165, 250, 0.22);">
               <span id="visualWaterText" class="text-xs font-mono font-semibold text-[#F8FAFC] bg-[#0F172A]/75 px-2 py-0.5 rounded border border-[#334155]">
-                Tinggi Air: 20.0 cm
+                Tinggi Air: 4.0 cm
               </span>
             </div>
           </div>
@@ -387,37 +362,20 @@
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-xs">
               <label for="sliderJarak" class="text-[#94A3B8]">Uji Jarak HC-SR04:</label>
-              <span class="font-mono text-[#F8FAFC]">Jarak <span id="ctrlJarakVal">80.0</span> cm</span>
+              <span class="font-mono text-[#F8FAFC]">Jarak <span id="ctrlJarakVal">16.0</span> cm</span>
             </div>
-            <input id="sliderJarak" type="range" min="0" max="100" step="0.5" value="80" class="telemetry-slider" />
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div class="space-y-1">
-              <div class="flex justify-between text-xs">
-                <label for="sliderSuhu" class="text-[#94A3B8]">Suhu DHT22:</label>
-                <span id="ctrlSuhuVal" class="font-mono text-[#F8FAFC]">28.5 C</span>
-              </div>
-              <input id="sliderSuhu" type="range" min="18" max="45" step="0.5" value="28.5" class="telemetry-slider" />
-            </div>
-            <div class="space-y-1">
-              <div class="flex justify-between text-xs">
-                <label for="sliderHum" class="text-[#94A3B8]">Kelembaban:</label>
-                <span id="ctrlHumVal" class="font-mono text-[#F8FAFC]">78.0 %</span>
-              </div>
-              <input id="sliderHum" type="range" min="30" max="100" step="1" value="78" class="telemetry-slider" />
-            </div>
+            <input id="sliderJarak" type="range" min="0" max="20" step="0.5" value="16" class="telemetry-slider" />
           </div>
 
           <div class="pt-1 grid grid-cols-2 gap-2">
-            <button type="button" onclick="applyPresetDistance(80)" class="panel-inset px-2.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-slate-500 transition flex justify-between">
-              <span>Aman</span><span class="font-mono text-[#94A3B8]">80 cm</span>
+            <button type="button" onclick="applyPresetDistance(16)" class="panel-inset px-2.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-slate-500 transition flex justify-between">
+              <span>Aman</span><span class="font-mono text-[#94A3B8]">16 cm</span>
             </button>
-            <button type="button" onclick="applyPresetDistance(50)" class="panel-inset px-2.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-slate-500 transition flex justify-between">
-              <span>Waspada</span><span class="font-mono text-[#94A3B8]">50 cm</span>
+            <button type="button" onclick="applyPresetDistance(10)" class="panel-inset px-2.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-slate-500 transition flex justify-between">
+              <span>Waspada</span><span class="font-mono text-[#94A3B8]">10 cm</span>
             </button>
-            <button type="button" onclick="applyPresetDistance(20)" class="panel-inset px-2.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-slate-500 transition flex justify-between">
-              <span>Bahaya</span><span class="font-mono text-[#94A3B8]">20 cm</span>
+            <button type="button" onclick="applyPresetDistance(4)" class="panel-inset px-2.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-slate-500 transition flex justify-between">
+              <span>Bahaya</span><span class="font-mono text-[#94A3B8]">4 cm</span>
             </button>
             <button id="btnFloodSim" type="button" onclick="toggleRapidRise()" class="panel-inset px-2.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-slate-500 transition flex justify-between">
               <span id="labelFloodSim">Uji Naik Cepat</span><span class="font-mono text-[#94A3B8]">+36/m</span>
@@ -490,7 +448,7 @@
         <div class="pb-3 border-b divider-slate flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-semibold text-[#F8FAFC] uppercase tracking-wider">
-              Log Telemetri Multi-Sensor (<code class="font-mono text-xs text-[#94A3B8]">115200 baud / JSON</code>)
+              Log Telemetri HC-SR04 (<code class="font-mono text-xs text-[#94A3B8]">115200 baud / JSON</code>)
             </h2>
             <p class="text-xs text-[#94A3B8] mt-0.5">
               Sinkronisasi langsung dengan Backend REST API (<code class="font-mono text-[#F8FAFC]">:8000</code>), Edge Gateway (<code class="font-mono text-[#F8FAFC]">:8080</code>), atau Simulasi Lokal
@@ -548,22 +506,20 @@
   </div>
 
   <script>
-    const TINGGI_SENSOR_CM    = 100.0;
-    const BATAS_WASPADA_CM    = 40.0;
-    const BATAS_BAHAYA_CM     = 70.0;
+    const TINGGI_SENSOR_CM    = 20.0;
+    const BATAS_WASPADA_CM    = 8.0;
+    const BATAS_BAHAYA_CM     = 14.0;
     const LAJU_CEPAT_CM_MENIT = 30.0;
     const INTERVAL_BACA_MS    = 1000;
     const JUMLAH_SAMPEL       = 5;
     const MAX_CHART_POINTS    = 60;
 
-    let rTinggi = new Array(JUMLAH_SAMPEL).fill(20.0);
+    let rTinggi = new Array(JUMLAH_SAMPEL).fill(4.0);
     let rWaktu  = new Array(JUMLAH_SAMPEL).fill(0);
     let terisi  = 0;
     let status  = 0;
 
-    let currentSensorDistanceCm = 80.0;
-    let currentSuhuC = 28.5;
-    let currentHumPct = 78.0;
+    let currentSensorDistanceCm = 16.0;
     let isPaused = false;
     let isRapidRiseSim = false;
     let remoteBuzzerMuted = false;
@@ -585,11 +541,7 @@
     let statusBuzzerSebelumnya = -1;
 
     const sliderJarak = document.getElementById('sliderJarak');
-    const sliderSuhu  = document.getElementById('sliderSuhu');
-    const sliderHum   = document.getElementById('sliderHum');
     const ctrlJarakVal = document.getElementById('ctrlJarakVal');
-    const ctrlSuhuVal  = document.getElementById('ctrlSuhuVal');
-    const ctrlHumVal   = document.getElementById('ctrlHumVal');
 
     const kpiWaterHeight = document.getElementById('kpiWaterHeight');
     const kpiWaterPercent = document.getElementById('kpiWaterPercent');
@@ -598,9 +550,6 @@
     const kpiPulseUs = document.getElementById('kpiPulseUs');
     const kpiRateOfRise = document.getElementById('kpiRateOfRise');
     const kpiRateBadge = document.getElementById('kpiRateBadge');
-    const kpiSuhuC = document.getElementById('kpiSuhuC');
-    const kpiKelembaban = document.getElementById('kpiKelembaban');
-    const kpiWeatherTag = document.getElementById('kpiWeatherTag');
     const kpiStatusLabel = document.getElementById('kpiStatusLabel');
     const kpiStatusRange = document.getElementById('kpiStatusRange');
     const kpiActiveLed = document.getElementById('kpiActiveLed');
@@ -685,20 +634,13 @@
       currentSensorDistanceCm = parseFloat(e.target.value);
       syncSliderLabels();
     });
-    sliderSuhu.addEventListener('input', (e) => {
-      currentSuhuC = parseFloat(e.target.value);
-      ctrlSuhuVal.textContent = `${currentSuhuC.toFixed(1)} C`;
-    });
-    sliderHum.addEventListener('input', (e) => {
-      currentHumPct = parseFloat(e.target.value);
-      ctrlHumVal.textContent = `${currentHumPct.toFixed(1)} %`;
-    });
 
     function syncSliderLabels() {
       const tinggi = Math.max(0, TINGGI_SENSOR_CM - currentSensorDistanceCm);
       ctrlJarakVal.textContent = currentSensorDistanceCm.toFixed(1);
       tankDistanceLabel.textContent = `Jarak: ${currentSensorDistanceCm.toFixed(1)} cm`;
-      visualWaterFill.style.height = `${Math.min(100, Math.max(2, tinggi))}%`;
+      const pct = (tinggi / TINGGI_SENSOR_CM) * 100;
+      visualWaterFill.style.height = `${Math.min(100, Math.max(2, pct))}%`;
       visualWaterText.textContent = `Tinggi Air: ${tinggi.toFixed(1)} cm`;
     }
 
@@ -792,13 +734,13 @@
 
     function exportCsvLog() {
       if (csvRecords.length === 0) return;
-      const header = 'waktu,jarak_cm,tinggi_air_cm,laju_cm_menit,suhu_c,kelembaban_pct,status\n';
-      const rows = csvRecords.map(r => `${r.time},${r.jarak},${r.tinggi},${r.laju},${r.suhu},${r.hum},${r.status}`).join('\n');
+      const header = 'waktu,jarak_cm,tinggi_air_cm,laju_cm_menit,status\n';
+      const rows = csvRecords.map(r => `${r.time},${r.jarak},${r.tinggi},${r.laju},${r.status}`).join('\n');
       const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'telemetri-banjir-multisensor.csv';
+      a.download = 'telemetri-banjir-hcsr04.csv';
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -865,7 +807,7 @@
         kpiStatusLabel.style.color = 'var(--status-safe-fg)';
         kpiStatusLabel.style.background = 'var(--status-safe-bg)';
         kpiStatusLabel.style.borderColor = 'var(--status-safe-border)';
-        kpiStatusRange.textContent = '0.0–39.9 cm';
+        kpiStatusRange.textContent = '0.0–7.9 cm';
         visualWaterFill.style.backgroundColor = 'rgba(96, 165, 250, 0.22)';
         kpiWaterBar.style.backgroundColor = '#60A5FA';
       } else if (status === 1) {
@@ -878,7 +820,7 @@
         kpiStatusLabel.style.color = 'var(--status-warn-fg)';
         kpiStatusLabel.style.background = 'var(--status-warn-bg)';
         kpiStatusLabel.style.borderColor = 'var(--status-warn-border)';
-        kpiStatusRange.textContent = '40.0–69.9 cm';
+        kpiStatusRange.textContent = '8.0–13.9 cm';
         visualWaterFill.style.backgroundColor = 'rgba(251, 191, 36, 0.22)';
         kpiWaterBar.style.backgroundColor = '#FBBF24';
       } else {
@@ -891,7 +833,7 @@
         kpiStatusLabel.style.color = 'var(--status-crit-fg)';
         kpiStatusLabel.style.background = 'var(--status-crit-bg)';
         kpiStatusLabel.style.borderColor = 'var(--status-crit-border)';
-        kpiStatusRange.textContent = '>= 70.0 cm';
+        kpiStatusRange.textContent = '>= 14.0 cm';
         visualWaterFill.style.backgroundColor = 'rgba(248, 113, 113, 0.24)';
         kpiWaterBar.style.backgroundColor = '#F87171';
       }
@@ -944,13 +886,13 @@
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
 
-      [0, 20, 40, 60, 70, 80, 100].forEach((val) => {
-        const y = padTop + plotH - (val / 100.0) * plotH;
+      [0, 4, 8, 12, 14, 16, 20].forEach((val) => {
+        const y = padTop + plotH - (val / TINGGI_SENSOR_CM) * plotH;
         ctx.beginPath();
-        if (val === 40) {
+        if (val === BATAS_WASPADA_CM) {
           ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
           ctx.setLineDash([4, 4]);
-        } else if (val === 70) {
+        } else if (val === BATAS_BAHAYA_CM) {
           ctx.strokeStyle = 'rgba(248, 113, 113, 0.35)';
           ctx.setLineDash([4, 4]);
         } else {
@@ -962,7 +904,7 @@
         ctx.lineTo(w - padRight, y);
         ctx.stroke();
 
-        ctx.fillStyle = (val === 40 || val === 70) ? '#CBD5E1' : '#94A3B8';
+        ctx.fillStyle = (val === BATAS_WASPADA_CM || val === BATAS_BAHAYA_CM) ? '#CBD5E1' : '#94A3B8';
         ctx.fillText(`${val}`, padLeft - 8, y);
       });
       ctx.setLineDash([]);
@@ -972,7 +914,7 @@
       ctx.beginPath();
       chartHistory.forEach((pt, idx) => {
         const x = padLeft + (idx / (MAX_CHART_POINTS - 1)) * plotW;
-        const y = padTop + plotH - (Math.min(100, Math.max(0, pt.tinggi)) / 100.0) * plotH;
+        const y = padTop + plotH - (Math.min(TINGGI_SENSOR_CM, Math.max(0, pt.tinggi)) / TINGGI_SENSOR_CM) * plotH;
         if (idx === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       });
@@ -1012,19 +954,19 @@
       statMinAvgMax.textContent = `${minV.toFixed(1)} / ${avgV.toFixed(1)} / ${maxV.toFixed(1)} cm`;
       statPeakRate.textContent = `${peakR.toFixed(1)} cm/mnt`;
 
-      if (laju > 0.5 && tinggi < 40.0) {
-        statEtaWaspada.textContent = `${((40.0 - tinggi) / laju).toFixed(1)} menit`;
+      if (laju > 0.5 && tinggi < BATAS_WASPADA_CM) {
+        statEtaWaspada.textContent = `${((BATAS_WASPADA_CM - tinggi) / laju).toFixed(1)} menit`;
         statEtaWaspada.className = 'font-mono text-sm font-semibold text-amber-300 mt-1';
       } else {
-        statEtaWaspada.textContent = tinggi >= 40.0 ? 'Sudah Tercapai' : 'Stabil / Tidak Naik';
+        statEtaWaspada.textContent = tinggi >= BATAS_WASPADA_CM ? 'Sudah Tercapai' : 'Stabil / Tidak Naik';
         statEtaWaspada.className = 'font-mono text-sm font-semibold text-[#94A3B8] mt-1';
       }
 
-      if (laju > 0.5 && tinggi < 70.0) {
-        statEtaBahaya.textContent = `${((70.0 - tinggi) / laju).toFixed(1)} menit`;
+      if (laju > 0.5 && tinggi < BATAS_BAHAYA_CM) {
+        statEtaBahaya.textContent = `${((BATAS_BAHAYA_CM - tinggi) / laju).toFixed(1)} menit`;
         statEtaBahaya.className = 'font-mono text-sm font-semibold text-red-300 mt-1';
       } else {
-        statEtaBahaya.textContent = tinggi >= 70.0 ? 'Sudah Tercapai' : 'Stabil / Tidak Naik';
+        statEtaBahaya.textContent = tinggi >= BATAS_BAHAYA_CM ? 'Sudah Tercapai' : 'Stabil / Tidak Naik';
         statEtaBahaya.className = 'font-mono text-sm font-semibold text-[#94A3B8] mt-1';
       }
     }
@@ -1044,8 +986,8 @@
           if (an.sample_count > 0) {
             statMinAvgMax.textContent = `${an.min_tinggi_cm.toFixed(1)} / ${an.avg_tinggi_cm.toFixed(1)} / ${an.max_tinggi_cm.toFixed(1)} cm`;
             statPeakRate.textContent = `${an.peak_laju_cm_menit.toFixed(1)} cm/mnt`;
-            statEtaWaspada.textContent = an.eta_waspada_menit !== null ? `${an.eta_waspada_menit} menit` : (an.current_tinggi_cm >= 40 ? 'Sudah Tercapai' : 'Stabil / Tidak Naik');
-            statEtaBahaya.textContent = an.eta_bahaya_menit !== null ? `${an.eta_bahaya_menit} menit` : (an.current_tinggi_cm >= 70 ? 'Sudah Tercapai' : 'Stabil / Tidak Naik');
+            statEtaWaspada.textContent = an.eta_waspada_menit !== null ? `${an.eta_waspada_menit} menit` : (an.current_tinggi_cm >= BATAS_WASPADA_CM ? 'Sudah Tercapai' : 'Stabil / Tidak Naik');
+            statEtaBahaya.textContent = an.eta_bahaya_menit !== null ? `${an.eta_bahaya_menit} menit` : (an.current_tinggi_cm >= BATAS_BAHAYA_CM ? 'Sudah Tercapai' : 'Stabil / Tidak Naik');
           }
         }
         if (alRes.ok) {
@@ -1062,8 +1004,6 @@
       let tinggi = Math.max(0, TINGGI_SENSOR_CM - jarak);
       let laju = 0;
       let infoLaju = 'STABIL';
-      let suhuC = currentSuhuC;
-      let humPct = currentHumPct;
       let sourceMode = 'LOCAL';
 
       // 1. Coba Backend REST API (:8000 atau origin)
@@ -1082,8 +1022,6 @@
             tinggi = bData.tinggi_air_cm;
             laju = bData.laju_cm_menit;
             infoLaju = bData.info_laju || 'STABIL';
-            suhuC = bData.suhu_c ?? suhuC;
-            humPct = bData.kelembaban_pct ?? humPct;
             status = bData.status_code;
 
             rTinggi = rTinggi.slice(1).concat([tinggi]);
@@ -1111,8 +1049,6 @@
               tinggi = gData.tinggi;
               laju = gData.laju;
               infoLaju = gData.info_laju || 'STABIL';
-              suhuC = gData.suhu_c ?? suhuC;
-              humPct = gData.kelembaban_pct ?? humPct;
               status = gData.status;
               rTinggi = gData.r_tinggi || rTinggi;
               terisi = gData.terisi || 5;
@@ -1127,8 +1063,8 @@
         connDot.className = 'w-2 h-2 rounded-full bg-amber-400/80';
 
         if (isRapidRiseSim) {
-          currentSensorDistanceCm -= 0.6;
-          if (currentSensorDistanceCm < 5) currentSensorDistanceCm = 85;
+          currentSensorDistanceCm -= 0.4;
+          if (currentSensorDistanceCm < 2) currentSensorDistanceCm = 18;
           sliderJarak.value = currentSensorDistanceCm;
         }
 
@@ -1173,18 +1109,15 @@
       sliderJarak.value = jarak;
       syncSliderLabels();
 
+      const pctTinggi = Math.min(100, Math.max(0, (tinggi / TINGGI_SENSOR_CM) * 100));
       kpiWaterHeight.textContent = tinggi.toFixed(1);
-      kpiWaterPercent.textContent = `${tinggi.toFixed(1)}%`;
-      kpiWaterBar.style.width = `${Math.min(100, Math.max(0, tinggi))}%`;
+      kpiWaterPercent.textContent = `${pctTinggi.toFixed(0)}%`;
+      kpiWaterBar.style.width = `${pctTinggi}%`;
       kpiSensorDistance.textContent = jarak.toFixed(1);
       kpiPulseUs.textContent = `${Math.round(jarak * 58)} us`;
       kpiRateOfRise.textContent = laju.toFixed(1);
       kpiRateBadge.textContent = infoLaju;
       headerSampleCount.textContent = `${terisi}/${JUMLAH_SAMPEL}`;
-
-      kpiSuhuC.textContent = Number(suhuC).toFixed(1);
-      kpiKelembaban.textContent = Number(humPct).toFixed(1);
-      kpiWeatherTag.textContent = suhuC >= 35.0 ? 'Suhu Tinggi' : 'Normal';
 
       updateHardwareIndicators();
 
@@ -1211,14 +1144,12 @@
         jarak: jarak.toFixed(1),
         tinggi: tinggi.toFixed(1),
         laju: laju.toFixed(1),
-        suhu: Number(suhuC).toFixed(1),
-        hum: Number(humPct).toFixed(1),
         status: statusNames[status],
       });
 
       const line = document.createElement('div');
       const statusColorClass = status === 2 ? 'text-red-300' : (status === 1 ? 'text-amber-300' : 'text-emerald-300');
-      line.innerHTML = `<span class="text-[#94A3B8]">[${timeStr}]</span> Air: <span class="text-[#F8FAFC]">${tinggi.toFixed(1)} cm</span> | Laju: <span class="text-[#F8FAFC]">${laju.toFixed(1)} cm/m</span> | DHT22: <span class="text-[#F8FAFC]">${Number(suhuC).toFixed(1)}C / ${Number(humPct).toFixed(1)}%</span> | Status: <span class="${statusColorClass}">${statusNames[status]}</span>`;
+      line.innerHTML = `<span class="text-[#94A3B8]">[${timeStr}]</span> Jarak: <span class="text-[#F8FAFC]">${jarak.toFixed(1)} cm</span> | Air: <span class="text-[#F8FAFC]">${tinggi.toFixed(1)} cm</span> | Laju: <span class="text-[#F8FAFC]">${laju.toFixed(1)} cm/m</span> | Status: <span class="${statusColorClass}">${statusNames[status]}</span>`;
       serialLogBox.appendChild(line);
       serialLogBox.scrollTop = serialLogBox.scrollHeight;
       if (serialLogBox.childElementCount > 80) serialLogBox.removeChild(serialLogBox.firstElementChild);

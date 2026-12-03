@@ -291,10 +291,10 @@ class TimeSeriesRepository:
         eta_waspada = None
         eta_bahaya = None
         if latest.laju_cm_menit > 0.5:
-            if latest.tinggi_air_cm < 40.0:
-                eta_waspada = round((40.0 - latest.tinggi_air_cm) / latest.laju_cm_menit, 1)
-            if latest.tinggi_air_cm < 70.0:
-                eta_bahaya = round((70.0 - latest.tinggi_air_cm) / latest.laju_cm_menit, 1)
+            if latest.tinggi_air_cm < 8.0:
+                eta_waspada = round((8.0 - latest.tinggi_air_cm) / latest.laju_cm_menit, 1)
+            if latest.tinggi_air_cm < 14.0:
+                eta_bahaya = round((14.0 - latest.tinggi_air_cm) / latest.laju_cm_menit, 1)
 
         # Agregasi time-bucket
         bucket_map: Dict[str, List[TelemetryOut]] = {}
