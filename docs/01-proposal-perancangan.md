@@ -2,6 +2,7 @@
 
 **Proyek Terpadu (PjBL) Mata Kuliah Teknologi Internet of Things (IoT)**  
 **Program Studi S1 Informatika — Fakultas Teknik Universitas Bengkulu**  
+**Dosen Pengampu:** Novalio Daratha, S.T., M.Sc., Ph.D.  
 **Kelompok:** Kelompok 5  
 **Studi Kasus:** Daerah Aliran Sungai (DAS) Air Bengkulu  
 
@@ -204,5 +205,5 @@ flowchart LR
 | :--- | :--- | :--- |
 | **Device & Firmware Engineer** | Hatta Boehtiawan Saputra (G1A024052) | Desain skematik Wokwi/fisik (`diagram.json`), pemrograman *non-blocking* multi-sensor ESP32 (`main.cpp`), kalibrasi sensor & aktuator. |
 | **Security & DevOps Engineer** | Ayuni Salsyabilla Putri (G1A024096) | Konfigurasi TLS/mTLS, Mosquitto ACL, autentikasi JWT/RBAC, Threat Model STRIDE, kontainerisasi Docker Compose & deployment VPS. |
-| **Back-End & Data Engineer** | Anggota 3 *(Diisi sebelum pengumpulan)* | Pengembangan Edge Gateway (`wokwi_bridge.py`, `buffer_store.py`), RESTful API FastAPI, skema InfluxDB, retensi & agregasi data. |
-| **Dashboard/Front-End Engineer & PM** | Anggota 4 *(Diisi sebelum pengumpulan)* | Antarmuka Dashboard Dark Slate (`dashboard/index.html`), Grafana, dokumentasi laporan uji E2E, koordinasi jadwal & pitching. |
+| **Back-End & Data Engineer** | Aika Kautsar Utsmut (G1A024066) | Pengembangan Edge Gateway (`wokwi_bridge.py`, `buffer_store.py`), RESTful API FastAPI, skema InfluxDB, retensi & agregasi data. |
+| **Dashboard/Front-End Engineer & PM** | Fadilla Rizky Ramadani (G1A024012) | Antarmuka Dashboard Dark Slate (`dashboard/index.html`), Grafana, dokumentasi laporan uji E2E, koordinasi jadwal & pitching. |

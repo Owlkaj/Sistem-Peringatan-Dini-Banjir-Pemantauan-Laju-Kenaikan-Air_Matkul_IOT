@@ -8,15 +8,15 @@ Sistem ini memantau tinggi muka air secara *real-time*, menghitung **laju kenaik
 
 ## Identitas Tim & Dosen Pengampu
 
-- **Dosen Pengampu:** `[Diisi sebelum pengumpulan]`
-- **Kelompok:** `[Diisi sebelum pengumpulan]`
+- **Dosen Pengampu:** Novalio Daratha, S.T., M.Sc., Ph.D.
+- **Kelompok:** Kelompok 5
 
 | No | Peran Rekayasa | Nama Anggota | NPM |
 | :-: | :--- | :--- | :--- |
-| 1 | **Device & Firmware Engineer** | `[Diisi sebelum pengumpulan]` | `[........]` |
-| 2 | **Security & DevOps Engineer** | `[Diisi sebelum pengumpulan]` | `[........]` |
-| 3 | **Back-End & Data Engineer** | `[Diisi sebelum pengumpulan]` | `[........]` |
-| 4 | **Dashboard / Front-End Engineer & PM** | `[Diisi sebelum pengumpulan]` | `[........]` |
+| 1 | **Back-End & Data Engineer** | Aika Kautsar Utsmut | `G1A024066` |
+| 2 | **Dashboard / Front-End Engineer & PM** | Fadilla Rizky Ramadani | `G1A024012` |
+| 3 | **Device & Firmware Engineer** | Hatta Boehtiawan Saputra | `G1A024052` |
+| 4 | **Security & DevOps Engineer** | Ayuni Salsyabilla Putri | `G1A024096` |
 
 ---
 
